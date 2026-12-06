@@ -6,6 +6,8 @@ This guide is grounded in the implementation from the uploaded project. It pins 
 
 > Scope: this is a local 2D graphics demo using OpenGL ES 2.0. The shader and matrix techniques extend to 3D, but this module does not implement textures, lighting, imported 3D meshes, a depth-tested 3D scene, or a game engine.
 
+> **Visual companion:** [Graphics and Camera Foundations](Graphics-and-Camera-Foundations.md) explains all 12 course screenshots, with diagrams for the graphics pipeline, coordinate spaces, camera frustum, primitive modes, and shader stages. It covers `setLookAtM`, perspective projection, MVP, vertex buffers, attributes, and shader compilation/linking.
+
 ## Direct source links
 
 - [OpenGL2DShapeRenderer.kt](android-source/OpenGL2DShapeRenderer.kt) — renderer callbacks, GLSL, matrices, buffers, shape generation and draw calls.
