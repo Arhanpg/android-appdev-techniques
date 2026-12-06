@@ -371,11 +371,11 @@ The repository's current loadShader() compiles but does not inspect compile stat
 | 05 | Uniform matrix upload, attribute pointer and triangle draw | 5, 10 |
 | 06 | Triangles, triangle strip and triangle fan | 6 |
 | 07 | Shader compilation, attachment, linking and use | 11 |
-| 08 | Vertex and fragment shader interfaces | 7, 8 |
-| 09 | Model, world, camera and MVP coordinate transforms | 3, 5 |
-| 10 | Matrix upload, attribute setup and drawing | 5, 10 |
-| 11 | vec3 position promoted to vec4 | 3, 7 |
-| 12 | Direct buffer, float view, attribute location and stride | 9, 10 |
+| 08 | Vertex and fragment shader source and interface declarations | 7, 8 |
+| 09 | Direct buffer allocation and shader attribute pointer setup | 9, 10 |
+| 10 | Vertex shader position input and homogeneous vec4 conversion | 3, 7 |
+| 11 | Camera/world/model coordinates and MVP transformation | 3, 5 |
+| 12 | Matrix upload, vertex pointer configuration and triangle draw | 5, 10 |
 
 ### Corresponding repository source
 
