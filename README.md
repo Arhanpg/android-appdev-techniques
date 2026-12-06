@@ -11,11 +11,11 @@ A practical, learning-focused repository for Android development experiments, im
 | 03 | 2D Canvas Graphs & 3D Homogeneous Cube | [examples/03-canvas-graphs-and-3d-cube](examples/03-canvas-graphs-and-3d-cube) | Custom graphs, cubic Bézier curves, 4×4 transforms, depth sorting |
 | 04 | 3D Camera Projection: Perspective vs Orthographic | [examples/04-3d-camera-projections](examples/04-3d-camera-projections) | Projection matrices, FOV, aspect ratio, homogeneous division, near/far depth mapping, clipping diagnostics |
 | 05 | 3D Dancing Robot & Quaternion Animation | [examples/05-3d-dancing-robot-quaternion-simulation](examples/05-3d-dancing-robot-quaternion-simulation) | Quaternion math, articulated cuboid geometry, animation timers, perspective-style projection, painter's sorting |
-| 06 | OpenGL ES 2D Shape Rendering | [examples/06-opengl-es-2d-shapes](examples/06-opengl-es-2d-shapes) | GLSL shaders, GPU buffers, vertex attributes, indexed drawing, MVP matrices, GLES render thread |
+| 06 | OpenGL ES 2D Shape Rendering | [examples/06-opengl-es-2d-shapes](examples/06-opengl-es-2d-shapes) | GLSL shaders, GPU buffers, vertex attributes, indexed drawing, MVP matrices, GLES render thread. [Visual camera, projection and shader guide](examples/06-opengl-es-2d-shapes/Graphics-and-Camera-Foundations.md) |
 
 ## How to use the repository
 
-Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there.
+Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. For the OpenGL ES module, read the visual companion guide as well: it explains the 12 course screenshots and connects their camera, projection, primitive, shader and buffer concepts to the code.
 
 Every module aims to document:
 - exact code worth studying and why it matters
