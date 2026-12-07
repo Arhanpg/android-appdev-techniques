@@ -462,7 +462,7 @@ The following are review findings from the actual Kotlin/XML in Test2.zip. They 
 
 The SeekBar and colour callbacks run on the Android UI thread. GLSurfaceView invokes onDrawFrame on its GL rendering thread. The wrapper currently writes semiAxisA, semiAxisB, segmentsCount, isBufferDirty, colour arrays and border width directly from the UI thread while the renderer reads them on the GL thread.
 
-That is shared mutable state without a clear thread hand-off. Use GLSurfaceView.queueEvent { ... } for renderer mutations so updates execute on the GL thread. Group related parameter changes into one queued operation. Android's official GLSurfaceView reference describes queueEvent as a mechanism for communicating with the renderer thread.
+That is shared mutable state without a clear thread hand-off. The Activity also reads renderer.semiAxisA or renderer.semiAxisB directly to preserve the other dimension; those are UI-to-GL cross-thread reads too. Keep the current a, b and segment count in UI-owned state, then enqueue the complete parameter snapshot. Use GLSurfaceView.queueEvent { ... } for renderer mutations so updates execute on the GL thread. Group related parameter changes into one queued operation. Android's official GLSurfaceView reference describes queueEvent as a mechanism for communicating with the renderer thread.
 
 ### B. Activity lifecycle forwarding is missing in the uploaded MainActivity
 
