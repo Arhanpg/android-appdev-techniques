@@ -2,6 +2,8 @@
 
 > Companion guide for the 12 course screenshots shared on 6 December 2026. Start with the diagrams, trace one vertex through the pipeline, then connect each stage to the Kotlin implementation in this module.
 
+> **Next lesson:** [2D Geometry and Ellipse Assignment](assignments/01-ellipse-fill-outline/README.md) builds on these foundations with line/fill primitive modes, polygon triangulation, vertex-buffer construction, and a complete OpenGL ES ellipse renderer.
+
 This guide explains the slide concepts and the code shown in the screenshots. It maps the lecture examples to the repository's OpenGL ES 2.0 implementation. Some screenshots use GLES32; this repository requests a GLES20 context. The underlying concepts are related, but API level and shader-language feature sets are not interchangeable.
 
 ## One mental model to remember
