@@ -186,6 +186,24 @@ Do the same for fill colour, border colour and border width. Prefer updating eac
 
 The uploaded MainActivity also does not forward its Activity pause/resume callbacks to either GLSurfaceView. Android's GLSurfaceView API says clients should call onPause when the Activity stops and onResume when it starts. Add that lifecycle handling for both the ellipse surface and the existing OpenGL-shapes surface.
 
+A typical Activity implementation is:
+
+~~~kotlin
+override fun onStart() {
+    super.onStart()
+    openGLEllipseSurfaceView.onResume()
+    openGLSurfaceView.onResume()
+}
+
+override fun onStop() {
+    openGLEllipseSurfaceView.onPause()
+    openGLSurfaceView.onPause()
+    super.onStop()
+}
+~~~
+
+These calls assume both GLSurfaceView instances have already been initialised in onCreate, as in the uploaded Activity.
+
 Official reference: [Android GLSurfaceView](https://developer.android.com/reference/android/opengl/GLSurfaceView).
 
 ## 8. Integration checklist
