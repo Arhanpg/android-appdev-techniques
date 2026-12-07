@@ -8,6 +8,8 @@ This guide is grounded in the implementation from the uploaded project. It pins 
 
 > **Visual companion:** [Graphics and Camera Foundations](Graphics-and-Camera-Foundations.md) explains all 12 course screenshots, with diagrams for the graphics pipeline, coordinate spaces, camera frustum, primitive modes, and shader stages. It covers `setLookAtM`, perspective projection, MVP, vertex buffers, attributes, and shader compilation/linking.
 
+> **Assignment extension:** [2D Geometry with OpenGL ES — Hollow Shapes, Triangulation, Vertex Buffers and an Ellipse](assignments/01-ellipse-fill-outline/README.md) teaches the 7 newly uploaded screenshots and transcript from first principles. It includes five new diagrams, the ellipse renderer and view source, the XML layout, the math tests, MainActivity integration notes, and a review of engineering gaps in the submitted code.
+
 ## Direct source links
 
 - [OpenGL2DShapeRenderer.kt](android-source/OpenGL2DShapeRenderer.kt) — renderer callbacks, GLSL, matrices, buffers, shape generation and draw calls.
