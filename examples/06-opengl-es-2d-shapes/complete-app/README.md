@@ -27,3 +27,10 @@ For detailed code snippets, mathematics, shader semantics, buffer layout, matrix
 The uploaded ZIP includes saved Gradle XML reports timestamped 2026-10-28 05:37 UTC. Across seven suites the reports show 17 tests, zero failures, zero errors and zero skipped. These are saved results from the supplied archive, not a fresh test run performed during this repository update.
 
 This module uses OpenGL ES 2.0 and GLSL ES 1.00-style shaders. It does not use Vulkan, a 3D engine, texture samplers, lighting, or a 3D model loader.
+
+
+## New ellipse assignment source (7 December 2026)
+
+The later Test2.zip upload adds a separate OpenGL ES ellipse screen to the app. To keep the historical complete-app snapshot stable, the new assignment component files are stored beside the guide at [assignments/01-ellipse-fill-outline/source](../assignments/01-ellipse-fill-outline/source), with the corresponding Activity/navigation wiring described in [MainActivity-Integration.md](../assignments/01-ellipse-fill-outline/MainActivity-Integration.md).
+
+The uploaded Test2.zip test report records 19 unit tests, zero failures, zero errors and zero skipped tests, including two OpenGLEllipseMathTest cases. It also contains a debug APK. Those are archived results from the supplied ZIP, not a fresh test run for this source snapshot. The new assignment folder distinguishes the later code from the earlier integrated app snapshot in this directory.
