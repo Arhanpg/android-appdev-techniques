@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+<title id="title">Anatomy of an extruded 3D glyph mesh</title>
+<desc id="desc">A quadrilateral glyph component has a front cap at positive Z, back cap at negative Z, and a side wall joining corresponding edges. Duplicated vertex records permit independent normals at the hard edge.</desc>
+<defs>
+ <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63eaf5"/><stop offset="1" stop-color="#008ca7"/></linearGradient>
+ <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315d79"/><stop offset="1" stop-color="#19384d"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#00637d"/><stop offset="1" stop-color="#123b55"/></linearGradient>
+</defs>
+<rect width="1200" height="670" rx="24" fill="#f7fafc"/>
+<text x="45" y="55" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#18344d">Extrusion is three connected surface families</text>
+<g transform="translate(100,105)" stroke="#183c55" stroke-width="4" stroke-linejoin="round">
+ <path d="M200 120 L470 120 L470 390 L200 390 Z" fill="url(#back)" transform="translate(115,-75)"/>
+ <path d="M200 120 L470 120 L585 45 L315 45 Z" fill="url(#side)"/>
+ <path d="M470 120 L470 390 L585 315 L585 45 Z" fill="url(#side)"/>
+ <path d="M470 390 L200 390 L315 315 L585 315 Z" fill="url(#side)"/>
+ <path d="M200 390 L200 120 L315 45 L315 315 Z" fill="url(#side)"/>
+ <path d="M200 120 L470 120 L470 390 L200 390 Z" fill="url(#front)"/>
+ <path d="M200 120 L470 390" stroke="#fff" stroke-width="4" stroke-dasharray="10 8" opacity=".9"/>
+ <g fill="#fff" stroke="#183c55" stroke-width="3">
+  <circle cx="200" cy="120" r="8"/><circle cx="470" cy="120" r="8"/><circle cx="470" cy="390" r="8"/><circle cx="200" cy="390" r="8"/>
+  <circle cx="315" cy="45" r="8"/><circle cx="585" cy="45" r="8"/><circle cx="585" cy="315" r="8"/><circle cx="315" cy="315" r="8"/>
+ </g>
+</g>
+<g font-family="Arial,sans-serif" fill="#18344d">
+ <text x="835" y="150" font-size="23" font-weight="700" fill="#087f9c">Front cap (z = +d)</text>
+ <text x="835" y="183" font-size="18">Normal approximately (0, 0, +1)</text>
+ <path d="M825 175 L600 235" stroke="#087f9c" stroke-width="2" fill="none"/>
+ <text x="835" y="265" font-size="23" font-weight="700" fill="#315d79">Back cap (z = −d)</text>
+ <text x="835" y="298" font-size="18">Opposite normal and reversed winding</text>
+ <path d="M825 285 L680 165" stroke="#315d79" stroke-width="2" fill="none"/>
+ <text x="835" y="380" font-size="23" font-weight="700" fill="#9b5e19">Side wall</text>
+ <text x="835" y="413" font-size="18">Two triangles per boundary edge</text>
+ <path d="M825 400 L630 355" stroke="#9b5e19" stroke-width="2" fill="none"/>
+ <rect x="820" y="468" width="330" height="110" rx="14" fill="#eaf2f7" stroke="#b7c8d5" stroke-width="2"/>
+ <text x="845" y="504" font-size="20" font-weight="700">Vertex splitting</text>
+ <text x="845" y="536" font-size="18">Same XYZ can be duplicated</text>
+ <text x="845" y="562" font-size="18">to store different normals.</text>
+</g>
+<text x="45" y="635" font-family="Arial,sans-serif" font-size="18" fill="#526b7f">A glyph with disconnected components or holes needs separate contours and contour-aware triangulation.</text>
+</svg>

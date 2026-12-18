@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">AGENTIC CLASSROOM 3D logo composition</title>
+<desc id="desc">A gold graduation cap above two lines of cyan uppercase lettering. The diagram labels the logo as reusable glyph meshes placed by local X and Y offsets.</desc>
+<defs>
+ <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8cf7ff"/><stop offset=".5" stop-color="#00cde5"/><stop offset="1" stop-color="#00718f"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".5" stop-color="#d69d23"/><stop offset="1" stop-color="#8b5d0b"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<rect width="1200" height="680" rx="24" fill="#0c1424"/>
+<text x="48" y="58" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#eaf5ff">AGENTIC CLASSROOM — logo composition</text>
+<g transform="translate(0,55)">
+ <ellipse cx="600" cy="150" rx="185" ry="30" fill="#000" opacity=".35" filter="url(#shadow)"/>
+ <path d="M430 145 L600 76 L770 145 L600 218 Z" fill="url(#gold)" stroke="#fff0bd" stroke-width="4"/>
+ <path d="M490 166 L600 213 L710 166 L710 223 Q600 280 490 223 Z" fill="#a97612" stroke="#f5d57c" stroke-width="3"/>
+ <path d="M600 213 L600 260" stroke="#f5d57c" stroke-width="7"/>
+ <circle cx="600" cy="268" r="11" fill="#f6db8b"/>
+ <path d="M770 145 Q820 185 790 230" fill="none" stroke="#f5d57c" stroke-width="5"/>
+ <text x="600" y="320" text-anchor="middle" font-family="Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="8" fill="url(#cyan)" stroke="#00617b" stroke-width="2" paint-order="stroke">AGENTIC</text>
+ <text x="600" y="423" text-anchor="middle" font-family="Arial,sans-serif" font-size="72" font-weight="900" letter-spacing="5" fill="url(#cyan)" stroke="#00617b" stroke-width="2" paint-order="stroke">CLASSROOM</text>
+ <g font-family="Arial,sans-serif" font-size="18" fill="#a9c5de">
+  <text x="45" y="170">Emblem instance</text><path d="M190 162 L420 145" stroke="#9cb6d0" stroke-width="2" fill="none"/>
+  <text x="45" y="315">Row 1: Y = +1.5</text><path d="M205 307 L290 307" stroke="#9cb6d0" stroke-width="2"/>
+  <text x="45" y="420">Row 2: Y = −7.5</text><path d="M205 412 L250 412" stroke="#9cb6d0" stroke-width="2"/>
+  <text x="920" y="315">7 placements</text><text x="920" y="345">12 unique glyph meshes</text>
+  <text x="920" y="420">9 placements</text><text x="920" y="450">Repeated glyphs reuse</text><text x="920" y="476">the same mesh object.</text>
+ </g>
+</g>
+<text x="48" y="642" font-family="Arial,sans-serif" font-size="18" fill="#89a9c5">Conceptual arrangement from the uploaded model offsets; not a screenshot of a running emulator.</text>
+</svg>
