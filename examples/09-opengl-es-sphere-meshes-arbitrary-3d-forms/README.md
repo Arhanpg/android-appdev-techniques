@@ -823,7 +823,7 @@ A cleaner mesh construction is:
 - lower sphere patch: rows 10 through 30;
 - connector surface: begins at the upper sphere's row-20 ring and ends at the lower sphere's row-10 ring.
 
-The selected rings become open boundaries of the sphere patches, and the bridge closes those boundaries. This creates one connected outer surface without drawing hidden sphere caps inside the bridge.
+The selected rings become open boundaries of the sphere patches, and the bridge closes those boundaries. This creates one connected outer surface without drawing hidden sphere caps inside the bridge.\n\n![Two sphere patches connected by a narrowed ring-profile surface](assets/sphere-geometry/two-spheres-and-connector.svg)
 
 The reference builder supports partial sphere patches through \`startRow\` and \`endRow\`. It uses the original global row number when calculating theta, so the geometry matches the corresponding rows of a complete sphere.
 
@@ -1506,7 +1506,7 @@ GLES20.glDrawElements(
 )
 ~~~
 
-The NIO buffers and their associated GL resources should be created, uploaded or consumed from the GL rendering thread. The pure data arrays may be calculated on a worker thread, then handed to the renderer for safe upload.
+The NIO buffers and their associated GL resources should be created, uploaded or consumed from the GL rendering thread. The pure data arrays may be calculated on a worker thread, then handed to the renderer for safe upload.\n\n![Pipeline from sphere angle sampling and connector rings to OpenGL buffers and triangles](assets/sphere-geometry/mesh-pipeline.svg)
 
 ---
 
