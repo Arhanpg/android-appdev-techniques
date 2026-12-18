@@ -60,8 +60,9 @@ class SphereConnectorMeshTest {
             colorEnd = yellow
         )
 
-        val first = 0
-        val duplicateSeam = longitudes
+        val testRow = 5 // equator-adjacent row, not a degenerate pole row
+        val first = testRow * (longitudes + 1)
+        val duplicateSeam = first + longitudes
         for (axis in 0 until 3) {
             assertEquals(
                 mesh.positions[first * 3 + axis],
