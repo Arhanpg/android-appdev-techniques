@@ -9,7 +9,7 @@ import static java.lang.Math.PI;
 import static java.lang.Math.cos;
 import static java.lang.Math.sin;
 
-/** Exact source snapshot of the uploaded Java HalfCone example. */
+/** Reformatted source snapshot preserving the uploaded Java HalfCone logic. */
 public class HalfCone {
     private final String vertexShaderCode =
         "attribute vec3 vPosition;" +
