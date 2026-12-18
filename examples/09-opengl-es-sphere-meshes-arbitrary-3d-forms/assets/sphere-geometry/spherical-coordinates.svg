@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">Spherical coordinates theta and phi</title>
+<desc id="desc">A sphere centred at the origin. A radius vector reaches point P. Theta is measured from the positive Y axis and phi rotates around the Y axis in the XZ plane. Projections illustrate x equals r cosine phi sine theta, y equals r cosine theta and z equals r sine phi sine theta.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#334e68"/></marker>
+ <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7e9fb"/><stop offset="1" stop-color="#7da9d6"/></linearGradient>
+</defs>
+<rect width="1000" height="620" rx="24" fill="#fbfcfe"/>
+<text x="40" y="52" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">Spherical coordinates: two angles locate one point</text>
+<g transform="translate(80,75)">
+ <circle cx="360" cy="255" r="205" fill="url(#sphere)" opacity=".27" stroke="#527da6" stroke-width="3"/>
+ <ellipse cx="360" cy="255" rx="205" ry="70" fill="none" stroke="#8aa7c6" stroke-width="2" stroke-dasharray="8 7"/>
+ <ellipse cx="360" cy="255" rx="80" ry="205" fill="none" stroke="#8aa7c6" stroke-width="2" stroke-dasharray="8 7"/>
+ <g stroke="#334e68" stroke-width="3" fill="none" marker-end="url(#arrow)">
+  <path d="M360 255 L360 16"/><path d="M360 255 L610 310"/><path d="M360 255 L225 440"/>
+ </g>
+ <g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">
+  <text x="345" y="0">+Y</text><text x="620" y="321">+X</text><text x="204" y="462">+Z</text>
+ </g>
+ <path d="M360 255 L480 98" stroke="#d28a22" stroke-width="5" fill="none"/>
+ <path d="M360 255 L480 98 L480 255 Z" fill="#f2c86a" opacity=".22" stroke="#d28a22" stroke-width="2"/>
+ <circle cx="480" cy="98" r="8" fill="#c04460"/>
+ <path d="M360 195 A60 60 0 0 1 398 208" fill="none" stroke="#b04b87" stroke-width="5"/>
+ <text x="400" y="187" font-family="Arial,sans-serif" font-size="22" fill="#9a3f79">θ</text>
+ <path d="M360 255 L480 98" stroke="#d28a22" stroke-width="5"/>
+ <path d="M360 255 L480 98" stroke-dasharray="7 6"/>
+ <text x="492" y="96" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#172b4d">P</text>
+ <text x="420" y="166" font-family="Arial,sans-serif" font-size="20" fill="#a66a11">r</text>
+ <path d="M360 255 L480 255" stroke="#2b8a70" stroke-width="3" stroke-dasharray="7 5"/>
+ <path d="M480 98 L480 255" stroke="#2b8a70" stroke-width="3" stroke-dasharray="7 5"/>
+ <text x="388" y="286" font-family="Arial,sans-serif" font-size="19" fill="#2b8a70">r cos θ</text>
+ <text x="410" y="330" font-family="Arial,sans-serif" font-size="19" fill="#2b8a70">r sin θ in XZ plane</text>
+</g>
+<g transform="translate(700,130)" font-family="Arial,sans-serif">
+ <text x="0" y="0" font-size="22" font-weight="700" fill="#172b4d">Coordinates</text>
+ <rect x="-15" y="20" width="275" height="195" rx="15" fill="#edf4fb" stroke="#a9bfd8" stroke-width="2"/>
+ <text x="10" y="65" font-size="22" fill="#1d5f9b">x = r cos(φ) sin(θ)</text>
+ <text x="10" y="110" font-size="22" fill="#1d5f9b">y = r cos(θ)</text>
+ <text x="10" y="155" font-size="22" fill="#1d5f9b">z = r sin(φ) sin(θ)</text>
+ <text x="0" y="270" font-size="18" fill="#52657a">θ: from +Y toward −Y</text>
+ <text x="0" y="300" font-size="18" fill="#52657a">φ: one turn around the Y axis</text>
+ <text x="0" y="330" font-size="18" fill="#52657a">r: fixed distance from origin</text>
+ <text x="0" y="390" font-size="17" fill="#52657a">Math.sin/cos use radians.</text>
+</g>
+<text x="40" y="585" font-family="Arial,sans-serif" font-size="18" fill="#52657a">For a translated sphere, add the centre (Cx, Cy, Cz) to the computed local XYZ point.</text>
+</svg>
