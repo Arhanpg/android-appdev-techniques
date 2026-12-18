@@ -1,39 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
 <title id="title">Four-sided pyramid and its triangular faces</title>
-<desc id="desc">A 3D pyramid with apex A at zero, one, zero and four base corners at y equals minus one. Four triangular side faces are labeled.</desc>
+<desc id="desc">A four-sided pyramid with apex A and four base corners B, C, D and E. Four triangular side faces meet at the apex; the base square is omitted from the lecture's first draw.</desc>
 <defs>
-  <linearGradient id="f1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ef8fa8"/><stop offset="1" stop-color="#c65378"/></linearGradient>
-  <linearGradient id="f2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5a1dc"/><stop offset="1" stop-color="#8e67b5"/></linearGradient>
-  <linearGradient id="f3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eab0c4"/><stop offset="1" stop-color="#c87598"/></linearGradient>
-  <linearGradient id="f4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98fc9"/><stop offset="1" stop-color="#8557a5"/></linearGradient>
+  <linearGradient id="frontLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ee91a8"/><stop offset="1" stop-color="#c75f80"/></linearGradient>
+  <linearGradient id="frontRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5a3cf"/><stop offset="1" stop-color="#a16cb0"/></linearGradient>
+  <linearGradient id="backLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bc8bc4"/><stop offset="1" stop-color="#8a5ca5"/></linearGradient>
+  <linearGradient id="backRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5a9c3"/><stop offset="1" stop-color="#c8789a"/></linearGradient>
 </defs>
 <rect width="1000" height="620" rx="24" fill="#fbfcfe"/>
-<text x="48" y="58" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#172b4d">Four triangular faces form the pyramid sides</text>
-<g transform="translate(70,90)" stroke="#263b53" stroke-width="4" stroke-linejoin="round">
-  <polygon points="430,45 150,290 430,470" fill="url(#f1)"/>
-  <polygon points="430,45 430,470 730,290" fill="url(#f2)"/>
-  <polygon points="430,45 730,290 610,155" fill="url(#f4)" opacity="0.0"/>
-  <polygon points="430,45 730,290 430,470" fill="url(#f3)" opacity="0.02"/>
-  <polygon points="430,45 150,290 290,180" fill="url(#f4)" opacity="0.0"/>
-  <polygon points="430,45 150,290 430,470" fill="url(#f1)" opacity="0.95"/>
-  <polygon points="430,45 430,470 730,290" fill="url(#f2)" opacity="0.85"/>
-  <polygon points="430,45 730,290 430,470" fill="url(#f3)" opacity="0.32"/>
-  <polygon points="430,45 150,290 430,470" fill="none"/>
-  <polygon points="430,45 430,470 150,290" fill="none"/>
-  <polygon points="430,45 730,290 430,470" fill="none"/>
-  <polyline points="150,290 430,470 730,290" fill="none" stroke="#263b53" stroke-width="4"/>
-  <line x1="430" y1="45" x2="430" y2="470" stroke="#263b53" stroke-dasharray="9 8" opacity=".65"/>
-  <circle cx="430" cy="45" r="8" fill="#172b4d"/>
-  <circle cx="150" cy="290" r="7" fill="#172b4d"/>
-  <circle cx="730" cy="290" r="7" fill="#172b4d"/>
-  <circle cx="430" cy="470" r="7" fill="#172b4d"/>
+<text x="48" y="58" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#172b4d">Four triangular faces meet at one apex</text>
+<g transform="translate(0,30)" stroke="#263b53" stroke-width="4" stroke-linejoin="round">
+  <!-- Four triangular side faces: A-B-C, A-C-D, A-D-E, A-E-B -->
+  <polygon points="500,80 230,300 500,440" fill="url(#frontLeft)"/>
+  <polygon points="500,80 500,440 770,300" fill="url(#frontRight)"/>
+  <polygon points="500,80 770,300 500,160" fill="url(#backRight)"/>
+  <polygon points="500,80 500,160 230,300" fill="url(#backLeft)"/>
+  <!-- Base perimeter, shown as an outline only -->
+  <polygon points="230,300 500,440 770,300 500,160" fill="none" stroke="#263b53" stroke-width="4" stroke-dasharray="10 7"/>
+  <line x1="500" y1="80" x2="500" y2="440" stroke="#263b53" stroke-width="2" stroke-dasharray="6 8" opacity=".55"/>
+  <circle cx="500" cy="80" r="8" fill="#172b4d"/>
+  <circle cx="230" cy="300" r="7" fill="#172b4d"/>
+  <circle cx="500" cy="440" r="7" fill="#172b4d"/>
+  <circle cx="770" cy="300" r="7" fill="#172b4d"/>
+  <circle cx="500" cy="160" r="7" fill="#172b4d"/>
 </g>
 <g font-family="Arial,sans-serif" fill="#172b4d">
-  <text x="520" y="112" font-size="26" font-weight="700">A (0, 1, 0)</text>
-  <text x="66" y="394" font-size="23" font-weight="700">B (−1, −1, 1)</text>
-  <text x="810" y="394" font-size="23" font-weight="700">D (1, −1, −1)</text>
-  <text x="505" y="590" font-size="23" font-weight="700">C / E are the remaining base corners in the 3D coordinate layout</text>
-  <text x="65" y="520" font-size="19" fill="#52657a">Base plane: y = −1</text>
-  <text x="65" y="550" font-size="19" fill="#52657a">Lecture's first draw omits the square base; only four side triangles are submitted.</text>
+  <text x="540" y="105" font-size="25" font-weight="700">A (0, 1, 0)</text>
+  <text x="65" y="360" font-size="22" font-weight="700">B (−1, −1, 1)</text>
+  <text x="525" y="510" font-size="22" font-weight="700">C (1, −1, 1)</text>
+  <text x="795" y="360" font-size="22" font-weight="700">D (1, −1, −1)</text>
+  <text x="525" y="190" font-size="22" font-weight="700">E (−1, −1, −1)</text>
+  <text x="65" y="550" font-size="19" fill="#52657a">Dashed outline = square base (y = −1), omitted in the first side-face-only draw.</text>
+  <text x="65" y="580" font-size="19" fill="#52657a">Each shaded triangle uses the apex and two consecutive base corners.</text>
 </g>
 </svg>
