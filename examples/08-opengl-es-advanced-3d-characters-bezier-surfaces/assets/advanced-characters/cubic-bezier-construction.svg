@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">Cubic Bézier curve and control points</title>
+<desc id="desc">A cubic curve starts at P0 and ends at P3, with control points P1 and P2 shaping the tangent direction. Sample points are shown along the curve.</desc>
+<rect width="1000" height="560" rx="24" fill="#fbfcfe"/>
+<text x="40" y="54" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">A cubic Bézier curve is a weighted blend of four points</text>
+<g stroke="#a6b6c9" stroke-width="3" fill="none" stroke-dasharray="8 7">
+ <polyline points="125,430 160,125 690,95 820,310"/>
+</g>
+<path d="M125 430 C270 180 500 50 820 310" fill="none" stroke="#c68b25" stroke-width="8" stroke-linecap="round"/>
+<g fill="#243b53" stroke="white" stroke-width="4">
+ <circle cx="125" cy="430" r="13"/><circle cx="160" cy="125" r="13"/><circle cx="690" cy="95" r="13"/><circle cx="820" cy="310" r="13"/>
+</g>
+<g fill="#2c8a70" stroke="white" stroke-width="3">
+ <circle cx="158" cy="367" r="8"/><circle cx="235" cy="301" r="8"/><circle cx="340" cy="247" r="8"/><circle cx="470" cy="214" r="8"/><circle cx="625" cy="213" r="8"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#172b4d">
+ <text x="80" y="478">P₀</text><text x="120" y="96">P₁</text><text x="700" y="76">P₂</text><text x="840" y="320">P₃</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="18" fill="#52657a">
+ <text x="55" y="515">Start: Q(0) = P₀</text>
+ <text x="350" y="515">Control points P₁ and P₂ pull the curve; it does not generally pass through them.</text>
+ <text x="780" y="480">End: Q(1) = P₃</text>
+</g>
+</svg>
