@@ -13,10 +13,11 @@ A practical, learning-focused repository for Android development experiments, im
 | 05 | 3D Dancing Robot & Quaternion Animation | [examples/05-3d-dancing-robot-quaternion-simulation](examples/05-3d-dancing-robot-quaternion-simulation) | Quaternion math, articulated cuboid geometry, animation timers, perspective-style projection, painter's sorting |
 | 06 | OpenGL ES 2D Shape Rendering | [examples/06-opengl-es-2d-shapes](examples/06-opengl-es-2d-shapes) | GLSL shaders, GPU buffers, vertex attributes, indexed drawing, MVP matrices, GLES render thread. [Camera/projection guide](examples/06-opengl-es-2d-shapes/Graphics-and-Camera-Foundations.md) · [2D geometry and ellipse assignment guide](examples/06-opengl-es-2d-shapes/assignments/01-ellipse-fill-outline/README.md) |
 | 07 | OpenGL ES 3D Pyramids, Per-Vertex Color, Indexed Cubes & Rotation | [examples/07-opengl-es-3d-pyramid-indexed-cube-rotation](examples/07-opengl-es-3d-pyramid-indexed-cube-rotation) | Triangle-based 3D faces, XYZ/RGBA buffers, shader interpolation, indexed mesh drawing, 4×4 model rotations, and a source-reviewed pentagonal-prism extension |
+| 08 | Advanced 3D Characters & Bézier Surfaces | [examples/08-opengl-es-advanced-3d-characters-bezier-surfaces](examples/08-opengl-es-advanced-3d-characters-bezier-surfaces) | 22-vertex Character A, trigonometric inner contours, indexed letter meshes, cubic Bézier sampling, connected S-curves, surface triangulation, extrusion, Java/Kotlin source review and tests |
 
 ## How to use the repository
 
-Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. The OpenGL ES modules build on one another: module 06 introduces the pipeline and 2D geometry; module 07 extends it to 3D meshes, per-vertex color, indexed drawing and rotation.
+Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. The OpenGL ES modules build on one another: module 06 introduces the pipeline and 2D geometry; module 07 extends it to regular 3D meshes and rotation; module 08 applies the same pipeline to irregular letter meshes and Bézier-generated curved surfaces.
 
 Every module aims to document:
 - exact code worth studying and why it matters
