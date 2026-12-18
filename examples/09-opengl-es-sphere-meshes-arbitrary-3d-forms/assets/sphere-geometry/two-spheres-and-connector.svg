@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+<title id="title">Two sphere patches joined by a polygonal connector</title>
+<desc id="desc">An upper red sphere patch and lower green sphere patch are truncated at equal-radius latitude rings. A narrowed multi-ring connector connects their circular boundaries.</desc>
+<defs>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7474"/><stop offset="1" stop-color="#d82136"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9df66"/><stop offset="1" stop-color="#49a846"/></linearGradient>
+ <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7ac45d"/><stop offset=".5" stop-color="#c8a84b"/><stop offset="1" stop-color="#de3d43"/></linearGradient>
+</defs>
+<rect width="1100" height="640" rx="24" fill="#fbfcfe"/>
+<text x="42" y="55" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">Build the arbitrary form from sphere patches and rings</text>
+<g transform="translate(20,75)">
+ <ellipse cx="290" cy="125" rx="155" ry="110" fill="url(#red)" stroke="#a33145" stroke-width="3"/>
+ <path d="M160 170 Q290 215 420 170 L420 235 Q290 275 160 235 Z" fill="#d73c4d" opacity=".65"/>
+ <ellipse cx="290" cy="200" rx="130" ry="32" fill="none" stroke="#8e2f41" stroke-width="4" stroke-dasharray="9 6"/>
+ <ellipse cx="290" cy="500" rx="155" ry="110" fill="url(#green)" stroke="#37813f" stroke-width="3"/>
+ <path d="M160 390 Q290 345 420 390 L420 455 Q290 495 160 455 Z" fill="#62af4d" opacity=".55"/>
+ <ellipse cx="290" cy="390" rx="130" ry="32" fill="none" stroke="#37813f" stroke-width="4" stroke-dasharray="9 6"/>
+ <path d="M160 200 C190 245 210 270 235 290 L345 290 C370 270 390 245 420 200 L420 390 C390 345 370 320 345 310 L235 310 C210 320 190 345 160 390 Z" fill="url(#bridge)" stroke="#7c6a40" stroke-width="3" opacity=".92"/>
+ <ellipse cx="290" cy="200" rx="130" ry="32" fill="none" stroke="#334e68" stroke-width="3"/>
+ <ellipse cx="290" cy="390" rx="130" ry="32" fill="none" stroke="#334e68" stroke-width="3"/>
+ <ellipse cx="290" cy="285" rx="55" ry="16" fill="none" stroke="#334e68" stroke-width="2"/>
+ <ellipse cx="290" cy="320" rx="55" ry="16" fill="none" stroke="#334e68" stroke-width="2"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+ <text x="520" y="150" font-size="22" font-weight="700" fill="#c22d42">Upper sphere patch</text>
+ <text x="520" y="180" font-size="19">centre Y = +3; radius = 2</text>
+ <text x="520" y="210" font-size="19">attachment row 20 → Y = +2</text>
+ <text x="520" y="240" font-size="19">ring radius ≈ 1.732</text>
+ <text x="520" y="315" font-size="22" font-weight="700" fill="#398743">Lower sphere patch</text>
+ <text x="520" y="345" font-size="19">centre Y = −3; radius = 2</text>
+ <text x="520" y="375" font-size="19">attachment row 10 → Y = −2</text>
+ <text x="520" y="405" font-size="19">ring radius ≈ 1.732</text>
+ <text x="520" y="485" font-size="22" font-weight="700">Connector profile</text>
+ <text x="520" y="515" font-size="19">Each ring = (centreY, radius).</text>
+ <text x="520" y="545" font-size="19">Adjacent rings form quads, then triangles.</text>
+ <text x="520" y="575" font-size="19" fill="#52657a">Use matching angular samples at each join.</text>
+</g>
+<text x="40" y="620" font-family="Arial,sans-serif" font-size="17" fill="#52657a">Schematic profile: intermediate ring sizes are design parameters; the attachment rings are derived from the sphere latitude rows.</text>
+</svg>
