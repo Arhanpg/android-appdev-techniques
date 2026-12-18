@@ -11,6 +11,10 @@ The companion project uploaded with this lesson contains an additional **pentago
 
 > **Scope and source fidelity.** The code snippets in the lecture are Java/OpenGL ES 2.0. The uploaded Android project is Kotlin and includes a pentagonal-prism implementation. Both are covered, but the lecture's Java arrays are not presented as if they were the project's Kotlin implementation.
 
+> **Visual study diagrams:** [Pyramid faces](assets/3d-geometry/pyramid-faces.svg) · [Per-vertex color interpolation](assets/3d-geometry/vertex-color-interpolation.svg) · [Indexed cube and rotation](assets/3d-geometry/indexed-cube-rotation.svg)
+
+> **Uploaded implementation:** [Pentagonal prism renderer](android-source/OpenGLPentagonPrismRenderer.kt) · [Interactive GLSurfaceView](android-source/OpenGLPentagonPrismSurfaceView.kt) · [Source snapshot notes](android-source/README.md)
+
 ## Learning outcomes
 
 After working through this module, you should be able to:
