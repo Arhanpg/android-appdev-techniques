@@ -12,10 +12,11 @@ A practical, learning-focused repository for Android development experiments, im
 | 04 | 3D Camera Projection: Perspective vs Orthographic | [examples/04-3d-camera-projections](examples/04-3d-camera-projections) | Projection matrices, FOV, aspect ratio, homogeneous division, near/far depth mapping, clipping diagnostics |
 | 05 | 3D Dancing Robot & Quaternion Animation | [examples/05-3d-dancing-robot-quaternion-simulation](examples/05-3d-dancing-robot-quaternion-simulation) | Quaternion math, articulated cuboid geometry, animation timers, perspective-style projection, painter's sorting |
 | 06 | OpenGL ES 2D Shape Rendering | [examples/06-opengl-es-2d-shapes](examples/06-opengl-es-2d-shapes) | GLSL shaders, GPU buffers, vertex attributes, indexed drawing, MVP matrices, GLES render thread. [Camera/projection guide](examples/06-opengl-es-2d-shapes/Graphics-and-Camera-Foundations.md) · [2D geometry and ellipse assignment guide](examples/06-opengl-es-2d-shapes/assignments/01-ellipse-fill-outline/README.md) |
+| 07 | OpenGL ES 3D Pyramids, Per-Vertex Color, Indexed Cubes & Rotation | [examples/07-opengl-es-3d-pyramid-indexed-cube-rotation](examples/07-opengl-es-3d-pyramid-indexed-cube-rotation) | Triangle-based 3D faces, XYZ/RGBA buffers, shader interpolation, indexed mesh drawing, 4×4 model rotations, and a source-reviewed pentagonal-prism extension |
 
 ## How to use the repository
 
-Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. The OpenGL ES module has two visual study guides: one for camera/projection/shader foundations and one for the 2D geometry and ellipse assignment.
+Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. The OpenGL ES modules build on one another: module 06 introduces the pipeline and 2D geometry; module 07 extends it to 3D meshes, per-vertex color, indexed drawing and rotation.
 
 Every module aims to document:
 - exact code worth studying and why it matters
