@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+<title id="title">3D Character A vertex layout</title>
+<desc id="desc">A stylized extruded capital A showing front and back planes, with the inner opening and the V14 through V21 contour points highlighted.</desc>
+<defs>
+ <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2979d8"/><stop offset="1" stop-color="#1f4e9d"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#234b83"/><stop offset="1" stop-color="#102f5b"/></linearGradient>
+</defs>
+<rect width="1000" height="600" rx="24" fill="#fbfcfe"/>
+<text x="42" y="55" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">Character A: silhouette, thickness and inner contour</text>
+<g transform="translate(80,65)" stroke="#183b68" stroke-width="4" stroke-linejoin="round">
+ <path d="M150 430 L335 45 L405 45 L590 430 L485 430 L440 326 L300 326 L250 430 Z" fill="#d8e7f8" transform="translate(42,-27)"/>
+ <path d="M150 430 L335 45 L405 45 L590 430 L485 430 L440 326 L300 326 L250 430 Z" fill="url(#front)"/>
+ <path d="M150 430 L192 403 L377 18 L335 45 Z" fill="url(#side)"/>
+ <path d="M405 45 L447 18 L632 403 L590 430 Z" fill="url(#side)"/>
+ <path d="M485 430 L527 403 L482 299 L440 326 Z" fill="url(#side)"/>
+ <path d="M250 430 L292 403 L342 299 L300 326 Z" fill="url(#side)"/>
+ <path d="M300 326 L440 326 L482 299 L342 299 Z" fill="#2e65aa" opacity=".9"/>
+ <path d="M335 45 L405 45 L447 18 L377 18 Z" fill="#6f9fd8"/>
+ <path d="M300 326 L370 175 L440 326 Z" fill="#fbfcfe" stroke="#d34f83" stroke-width="5" stroke-dasharray="10 7"/>
+ <path d="M342 299 L412 148 L482 299 Z" fill="none" stroke="#d34f83" stroke-width="3" stroke-dasharray="8 7"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+ <text x="700" y="170" font-size="24" font-weight="700">22 vertex records</text>
+ <text x="700" y="205" font-size="19">66 XYZ position floats</text>
+ <text x="700" y="235" font-size="19">88 RGBA color floats</text>
+ <text x="700" y="280" font-size="24" font-weight="700" fill="#c04479">Inner opening</text>
+ <text x="700" y="315" font-size="19">V14–V21 define the</text>
+ <text x="700" y="341" font-size="19">smaller inner contour</text>
+ <text x="700" y="390" font-size="18" fill="#52657a">Front and back are separated</text>
+ <text x="700" y="416" font-size="18" fill="#52657a">along the Z direction.</text>
+ <text x="700" y="470" font-size="18" fill="#52657a">Schematic mesh illustration;</text>
+ <text x="700" y="496" font-size="18" fill="#52657a">use the coordinate table in</text>
+ <text x="700" y="522" font-size="18" fill="#52657a">the guide for exact positions.</text>
+</g>
+</svg>

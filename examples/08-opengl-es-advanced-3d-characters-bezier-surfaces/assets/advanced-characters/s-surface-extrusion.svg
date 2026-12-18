@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+<title id="title">Extruding an S-shaped front surface into a solid</title>
+<desc id="desc">An S-shaped front ribbon is colored yellow. A back copy is offset in negative Z and colored red. Side walls connect corresponding boundary points to create a closed solid.</desc>
+<defs>
+ <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c94d"/><stop offset="1" stop-color="#e99e27"/></linearGradient>
+ <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e45c58"/><stop offset="1" stop-color="#b32f49"/></linearGradient>
+</defs>
+<rect width="1100" height="650" rx="24" fill="#fbfcfe"/>
+<text x="42" y="55" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">Extrusion: front + back + boundary walls</text>
+<g transform="translate(110,95)">
+ <path d="M190 75 C370 20 495 80 385 190 C285 285 205 310 235 395 C265 490 500 465 700 430 L730 480 C490 530 225 560 180 425 C140 300 250 270 330 180 C420 80 320 70 165 125 Z" fill="url(#back)" stroke="#7c2f42" stroke-width="3" opacity=".82" transform="translate(55,-35)"/>
+ <path d="M190 75 C370 20 495 80 385 190 C285 285 205 310 235 395 C265 490 500 465 700 430 L730 480 C490 530 225 560 180 425 C140 300 250 270 330 180 C420 80 320 70 165 125 Z" fill="url(#front)" stroke="#8f681a" stroke-width="4"/>
+ <g stroke="#9d4050" stroke-width="5" fill="none">
+  <path d="M190 75 L245 40"/><path d="M385 190 L440 155"/><path d="M235 395 L290 360"/><path d="M700 430 L755 395"/><path d="M730 480 L785 445"/>
+ </g>
+</g>
+<g font-family="Arial,sans-serif" fill="#172b4d">
+ <rect x="790" y="145" width="255" height="74" rx="12" fill="#fff6d9" stroke="#d9a93b" stroke-width="2"/>
+ <text x="815" y="177" font-size="21" font-weight="700">Front surface</text>
+ <text x="815" y="203" font-size="18">z = +d, yellow RGBA</text>
+ <rect x="790" y="250" width="255" height="74" rx="12" fill="#fde8e8" stroke="#c65a64" stroke-width="2"/>
+ <text x="815" y="282" font-size="21" font-weight="700">Back surface</text>
+ <text x="815" y="308" font-size="18">z = −d, red RGBA</text>
+ <rect x="790" y="355" width="255" height="100" rx="12" fill="#eef3f8" stroke="#91a5ba" stroke-width="2"/>
+ <text x="815" y="387" font-size="21" font-weight="700">Side walls</text>
+ <text x="815" y="415" font-size="18">Connect corresponding</text>
+ <text x="815" y="440" font-size="18">front and back edges.</text>
+</g>
+<text x="55" y="610" font-family="Arial,sans-serif" font-size="18" fill="#52657a">Also close the start and end cross-sections. Otherwise the extruded mesh remains an open shell.</text>
+</svg>
