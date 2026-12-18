@@ -1181,13 +1181,13 @@ Therefore:
 
 The front V face is split into four triangles. The back is split into four triangles. The remaining index groups build the top/side closure surfaces.
 
-The Kotlin CharIndex array has 54 values:
+The Kotlin CharIndex array has 60 values:
 
-$$
-54/3=18\\text{ triangles}
-$$
+$
+60/3=20\\text{ triangles}
+$
 
-Every index is in the valid range 0–11.
+The groups comprise four front triangles, four back triangles, eight side-wall triangles and four top/cap triangles. Every index is in the valid range 0–11.
 
 ## 13.2 Color design
 
@@ -1454,7 +1454,7 @@ Remove the side-wall triangles and observe the open shell. Add outer, inner, sta
 
 ### Exercise 8 — Compare Character A and Character V
 
-The A source has 22 position records and 90 indices. The Kotlin V source has 12 position records and 54 indices. Explain how the geometry complexity and the number of triangles differ.
+The A source has 22 position records and 90 indices. The Kotlin V source has 12 position records and 60 indices. Explain how the geometry complexity and the number of triangles differ.
 
 ---
 
