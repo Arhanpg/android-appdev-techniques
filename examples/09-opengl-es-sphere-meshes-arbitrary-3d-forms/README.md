@@ -9,7 +9,7 @@ The uploaded source archives also contain two implementations named \`HalfCone\`
 
 > **Visual diagrams:** [Spherical coordinates](assets/sphere-geometry/spherical-coordinates.svg) · [Latitude/longitude mesh and indexing](assets/sphere-geometry/sphere-grid-and-indices.svg) · [Two-sphere bridge profile](assets/sphere-geometry/two-spheres-and-connector.svg) · [Mesh construction pipeline](assets/sphere-geometry/mesh-pipeline.svg)
 >
-> **Code:** [Pure Kotlin sphere/connector builder](reference-implementation/SphereConnectorMesh.kt) · [JVM tests](reference-implementation/SphereConnectorMeshTest.kt) · [Uploaded Java/Kotlin HalfCone sources](source-snapshots/README.md)
+> **Code:** [Pure Kotlin sphere/connector builder](reference-implementation/SphereConnectorMesh.kt) · [JVM tests](reference-implementation/SphereConnectorMeshTest.kt) · [GLES20 renderer](android-renderer/ArbitraryFormRenderer.kt) · [Touch-enabled SurfaceView](android-renderer/ArbitraryFormSurfaceView.kt) · [Uploaded Java/Kotlin HalfCone sources](source-snapshots/README.md)
 
 ## Learning outcomes
 
@@ -1384,7 +1384,7 @@ These checks catch geometry bookkeeping errors before they become hard-to-debug 
 
 # 15. Reference implementation: SphereConnectorMeshBuilder
 
-The accompanying [SphereConnectorMesh.kt](reference-implementation/SphereConnectorMesh.kt) is a pure Kotlin geometry module. It has no Android or OpenGL imports, so its mathematics can be tested on the JVM.
+The accompanying [SphereConnectorMesh.kt](reference-implementation/SphereConnectorMesh.kt) is a pure Kotlin geometry module. It has no Android or OpenGL imports, so its mathematics can be tested on the JVM. The companion [ArbitraryFormRenderer.kt](android-renderer/ArbitraryFormRenderer.kt) demonstrates how to upload and draw the upper sphere patch, lower sphere patch and connector with OpenGL ES 2.0. [ArbitraryFormSurfaceView.kt](android-renderer/ArbitraryFormSurfaceView.kt) hosts that renderer and forwards touch rotation through `queueEvent()`.
 
 It provides:
 
@@ -1465,7 +1465,7 @@ val connector = SphereConnectorMeshBuilder.buildConnector(
 )
 ~~~
 
-Draw the three meshes with the same shader program and MVP matrix. If the connector's endpoints were calculated from the same sphere rows and the same longitude convention, the surfaces share their boundary rings.
+Draw the three meshes with the same shader program and MVP matrix. If the connector's endpoints were calculated from the same sphere rows and the same longitude convention, the surfaces share their boundary rings. The complete Android example is in [ArbitraryFormRenderer.kt](android-renderer/ArbitraryFormRenderer.kt); it checks shader compile/link status, caches attribute/uniform handles, uses a direct ShortBuffer index path and draws each mesh with `GL_TRIANGLES`.
 
 ## 15.4 Upload one mesh
 
