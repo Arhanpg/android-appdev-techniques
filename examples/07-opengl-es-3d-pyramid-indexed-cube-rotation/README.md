@@ -65,7 +65,9 @@ The base is the square at y = −1. The apex is above its centre at y = 1.
      The base itself is omitted in the first lecture example.
 ```
 
-The sketch is schematic: the four sloping edges join the apex to the four base corners; the actual face triangles are defined by the coordinate triplets below.
+The projected base is a diamond in this view. Each colored triangular side face joins the apex to one edge of that base; the base itself is omitted from the first draw call.
+
+![Four triangular side faces of the pyramid and the four base corners](assets/3d-geometry/pyramid-faces.svg)
 
 ## 1.1 Triangle-list representation
 
@@ -205,6 +207,8 @@ Each component is a floating-point value conventionally in [0,1]. Examples:
 
 The lecture assigns red to the apex and green/blue values to base vertices. A face's vertices can have distinct colors, and the rendered interior can show a smooth gradient.
 
+![Per-vertex RGBA values passed through the vertex shader and interpolated for fragments](assets/3d-geometry/vertex-color-interpolation.svg)
+
 ## 2.1 Pyramid color array
 
 The color buffer must follow the same vertex ordering as the position buffer. The first RGBA record belongs to the first XYZ record, the second RGBA record to the second XYZ record, and so on. Written in the same face order as the position array:
@@ -320,6 +324,8 @@ This is a parallel attribute-array layout: position and color live in different 
 A cube has six square faces. Each square is split into two triangles: `6 × 2 = 12` triangles. Each triangle has three submitted vertex references, so a fully expanded triangle list contains `12 × 3 = 36` vertex records.
 
 But a cube has only eight unique geometric corners. An index buffer stores each vertex record once and uses integer indices to select the records for each triangle.
+
+![Compact cube vertex records, triangle indices, and model rotation](assets/3d-geometry/indexed-cube-rotation.svg)
 
 ## 3.1 The eight cube corners
 
