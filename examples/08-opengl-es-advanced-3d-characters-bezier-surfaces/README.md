@@ -4,6 +4,10 @@ This module moves beyond cubes, prisms and other regular solids. It applies the 
 
 The core idea is that OpenGL does not understand a letter as a typographic character. It receives vertices, attributes, indices, matrices and primitive commands. The application must convert the desired silhouette into a mesh that the GPU can rasterize.
 
+> **Visual diagrams:** [Character A mesh](assets/advanced-characters/character-a-vertices.svg) · [Inner-contour trigonometry](assets/advanced-characters/character-a-trigonometry.svg) · [Cubic Bézier construction](assets/advanced-characters/cubic-bezier-construction.svg) · [S-ribbon triangulation](assets/advanced-characters/bezier-s-ribbon.svg) · [S extrusion](assets/advanced-characters/s-surface-extrusion.svg)
+>
+> **Code and tests:** [Uploaded source snapshots](source-snapshots/README.md) · [Kotlin Bézier mesh builder](reference-implementation/BezierRibbonMesh.kt) · [Unit tests](reference-implementation/BezierRibbonMeshTest.kt)
+
 This guide follows the uploaded course transcript, lecture screenshots and Android source archives. It separates three things so they are not accidentally conflated:
 
 - **Lecture geometry:** Character A, Bézier S-curves and an extruded S-shaped surface.
@@ -670,6 +674,8 @@ $$
 
 The curve begins and ends at the first and fourth points. P1 and P2 pull the curve in particular directions but are not generally points the curve passes through.
 
+![Cubic Bézier control polygon and sampled curve](assets/advanced-characters/cubic-bezier-construction.svg)
+
 ![Cubic Bézier curve, four control points and the control polygon](assets/advanced-characters/cubic-bezier-construction.svg)
 
 ## 7.2 Numerical example from the lecture
@@ -821,6 +827,8 @@ The purpose of this second curve is not simply to draw another decorative S. It 
 
 The point correspondence matters. Sample 0 on curve p should be paired with sample 0 on curve q; sample 1 with sample 1; and so forth. Both sequences must use the same subdivision count and parameterization so that index pairs refer to matching locations along the two boundaries.
 
+![Paired S-shaped boundaries with matching sample connectors](assets/advanced-characters/bezier-s-ribbon.svg)
+
 ![Two S-shaped Bézier boundaries with their sampled points](assets/advanced-characters/bezier-s-ribbon.svg)
 
 ## 8.3 Continuity at the shared point
@@ -959,6 +967,8 @@ Triangle 2: Q_i, P_(i+1), Q_(i+1)
 ~~~
 
 This is the same topology shown in the lecture's index-generation screenshot.
+
+The ready-to-run educational implementation is in [BezierRibbonMesh.kt](reference-implementation/BezierRibbonMesh.kt). Its tests are in [BezierRibbonMeshTest.kt](reference-implementation/BezierRibbonMeshTest.kt).
 
 ## 10.1 Index generation in the lecture
 
@@ -1101,6 +1111,8 @@ A mesh that draws only the front and back S surfaces is still an open shell. The
 If front vertices all have yellow RGBA and back vertices all have red RGBA, the front and back faces are each flat-colored. On side walls, triangles contain both front and back color records, so the rasterizer interpolates between yellow and red along the depth direction.
 
 This is a useful illustration of a general principle: vertex colors are data attached to vertices. The final fragment color depends on the values at the three corners of the triangle and the interpolation performed over the triangle.
+
+![Front and back surfaces connected by extruded boundary walls](assets/advanced-characters/s-surface-extrusion.svg)
 
 ![Front face, duplicated back face and side-wall extrusion of the S](assets/advanced-characters/s-surface-extrusion.svg)
 
