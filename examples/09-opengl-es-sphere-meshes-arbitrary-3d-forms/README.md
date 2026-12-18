@@ -823,7 +823,9 @@ A cleaner mesh construction is:
 - lower sphere patch: rows 10 through 30;
 - connector surface: begins at the upper sphere's row-20 ring and ends at the lower sphere's row-10 ring.
 
-The selected rings become open boundaries of the sphere patches, and the bridge closes those boundaries. This creates one connected outer surface without drawing hidden sphere caps inside the bridge.\n\n![Two sphere patches connected by a narrowed ring-profile surface](assets/sphere-geometry/two-spheres-and-connector.svg)
+The selected rings become open boundaries of the sphere patches, and the bridge closes those boundaries. This creates one connected outer surface without drawing hidden sphere caps inside the bridge.
+
+For the chosen profile, each sphere patch has 21 rows × 31 columns = 651 vertices and 3,600 indices (1,200 triangles). The six-ring connector has 186 vertices and 900 indices (300 triangles). Drawing the three components separately therefore submits 2,700 triangles and 8,100 index values.\n\n![Two sphere patches connected by a narrowed ring-profile surface](assets/sphere-geometry/two-spheres-and-connector.svg)
 
 The reference builder supports partial sphere patches through \`startRow\` and \`endRow\`. It uses the original global row number when calculating theta, so the geometry matches the corresponding rows of a complete sphere.
 
