@@ -8,7 +8,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Exact Kotlin source snapshot from Test2(3).zip.
+ * Reformatted Kotlin source snapshot from Test2(3).zip; implementation logic is preserved.
  *
  * Important distinction: this is an interleaved outer/inner ring strip
  * demonstration. It is not the lecture's latitude/longitude sphere mesh
