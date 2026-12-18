@@ -1313,7 +1313,7 @@ Do not make GLES calls from the UI thread. For mutable state shared across threa
 
 # 14. Engineering review and recommended corrections
 
-The uploaded examples are useful teaching artifacts, but several details should be improved before using them as reusable production code.
+The uploaded examples are useful teaching artifacts, but several details should be improved before using them as reusable production code. One distinction matters: importing the GLES32 Java wrapper while requesting an ES2 context is a configuration smell, but it is not by itself proof that every call fails. The actual API functions used and the capabilities of the current EGL context determine compatibility.
 
 | Finding | Why it matters | Recommended correction |
 |---|---|---|
