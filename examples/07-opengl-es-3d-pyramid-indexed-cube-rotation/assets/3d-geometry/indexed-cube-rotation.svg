@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="title desc">
+<title id="title">Indexed cube and model rotation</title>
+<desc id="desc">Left panel contrasts eight shared cube position records with 36 triangle indices. Right panel shows a cube tilted around the Y axis after model rotation.</desc>
+<rect width="1100" height="600" rx="24" fill="#fbfcfe"/>
+<text x="44" y="58" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">Indexed geometry stores vertex records once and reuses them</text>
+<line x1="540" y1="95" x2="540" y2="540" stroke="#d4dce7" stroke-width="2"/>
+<g transform="translate(45,115)" font-family="Arial,sans-serif">
+ <text x="0" y="0" font-size="23" font-weight="700" fill="#172b4d">Compact mesh</text>
+ <g transform="translate(30,40)" stroke="#23415e" stroke-width="3" fill="#dce9f7">
+  <polygon points="85,35 220,35 220,170 85,170" fill="#b8d5ee"/>
+  <polygon points="85,35 145,-10 280,-10 220,35" fill="#e6c9a8"/>
+  <polygon points="220,35 280,-10 280,125 220,170" fill="#c6b3df"/>
+  <polygon points="85,35 145,-10 145,125 85,170" fill="#9cc9c5" opacity=".8"/>
+  <circle cx="85" cy="35" r="6" fill="#172b4d"/><circle cx="220" cy="35" r="6" fill="#172b4d"/><circle cx="220" cy="170" r="6" fill="#172b4d"/><circle cx="85" cy="170" r="6" fill="#172b4d"/>
+  <circle cx="145" cy="-10" r="6" fill="#172b4d"/><circle cx="280" cy="-10" r="6" fill="#172b4d"/><circle cx="280" cy="125" r="6" fill="#172b4d"/><circle cx="145" cy="125" r="6" fill="#172b4d"/>
+ </g>
+ <text x="5" y="275" font-size="20" fill="#334e68">8 position records × XYZ = 24 floats</text>
+ <text x="5" y="310" font-size="20" fill="#334e68">36 indices → 12 triangles</text>
+ <text x="5" y="345" font-size="18" fill="#64748b">Index values 0–7 select shared corners.</text>
+ <rect x="5" y="385" width="435" height="75" rx="12" fill="#fff4e5" stroke="#db9a42" stroke-width="2"/>
+ <text x="25" y="417" font-size="18" font-weight="700" fill="#75400b">Face-specific hard colors?</text>
+ <text x="25" y="444" font-size="17" fill="#75400b">Use per-face state or 24 face-corner records.</text>
+</g>
+<g transform="translate(600,120)" font-family="Arial,sans-serif">
+ <text x="0" y="0" font-size="23" font-weight="700" fill="#172b4d">Model rotation</text>
+ <g transform="translate(70,75)" stroke="#23415e" stroke-width="4" stroke-linejoin="round">
+  <polygon points="100,35 245,35 245,180 100,180" fill="#a8c9e7"/>
+  <polygon points="100,35 165,-15 310,-15 245,35" fill="#e7c99f"/>
+  <polygon points="245,35 310,-15 310,130 245,180" fill="#baa2d7"/>
+  <line x1="165" y1="-15" x2="165" y2="130" stroke="#23415e" opacity=".45"/>
+  <line x1="165" y1="130" x2="310" y2="130" stroke="#23415e" opacity=".45"/>
+ </g>
+ <g stroke="#1d8a62" stroke-width="5" fill="none"><path d="M105 405 C190 470 310 450 380 380" stroke-dasharray="10 8"/><path d="M380 380 l-25 4 l12 22"/></g>
+ <text x="45" y="485" font-size="18" fill="#28634d">Rotate about Y to expose depth</text>
+ <text x="45" y="515" font-size="18" fill="#52657a">MVP = Projection × View × Model</text>
+</g>
+</svg>
