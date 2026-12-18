@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+<title id="title">Sphere and connector mesh construction pipeline</title>
+<desc id="desc">The sphere builder samples theta and phi, computes positions and colors, then emits grid indices. The connector builder creates circular profile rings and joins their samples. All arrays are uploaded to OpenGL buffers and drawn as triangles.</desc>
+<rect width="1100" height="640" rx="24" fill="#fbfcfe"/>
+<text x="42" y="55" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172b4d">From equations to a GPU-rendered arbitrary surface</text>
+<g font-family="Arial,sans-serif" font-size="19" text-anchor="middle">
+ <rect x="45" y="105" width="270" height="95" rx="14" fill="#eaf2fb" stroke="#6f95bd" stroke-width="2"/>
+ <text x="180" y="142" font-weight="700" fill="#172b4d">Sphere sampling</text>
+ <text x="180" y="172" fill="#345b82">row → θ; col → φ</text>
+ <rect x="415" y="105" width="270" height="95" rx="14" fill="#eaf2fb" stroke="#6f95bd" stroke-width="2"/>
+ <text x="550" y="142" font-weight="700" fill="#172b4d">XYZ + RGBA arrays</text>
+ <text x="550" y="172" fill="#345b82">one record per sample</text>
+ <rect x="785" y="105" width="270" height="95" rx="14" fill="#eaf2fb" stroke="#6f95bd" stroke-width="2"/>
+ <text x="920" y="142" font-weight="700" fill="#172b4d">Sphere indices</text>
+ <text x="920" y="172" fill="#345b82">two triangles per cell</text>
+ <g stroke="#607d9a" stroke-width="3" fill="none"><path d="M315 152 L405 152"/><path d="M685 152 L775 152"/></g>
+ <rect x="45" y="290" width="270" height="95" rx="14" fill="#edf7ed" stroke="#69a36b" stroke-width="2"/>
+ <text x="180" y="327" font-weight="700" fill="#205b32">Connector rings</text>
+ <text x="180" y="357" fill="#376b46">(Y, radius) profile</text>
+ <rect x="415" y="290" width="270" height="95" rx="14" fill="#edf7ed" stroke="#69a36b" stroke-width="2"/>
+ <text x="550" y="327" font-weight="700" fill="#205b32">Bridge positions</text>
+ <text x="550" y="357" fill="#376b46">sample each circle</text>
+ <rect x="785" y="290" width="270" height="95" rx="14" fill="#edf7ed" stroke="#69a36b" stroke-width="2"/>
+ <text x="920" y="327" font-weight="700" fill="#205b32">Bridge indices</text>
+ <text x="920" y="357" fill="#376b46">join ring pairs</text>
+ <g stroke="#607d9a" stroke-width="3" fill="none"><path d="M315 337 L405 337"/><path d="M685 337 L775 337"/></g>
+ <path d="M550 200 L550 270" stroke="#607d9a" stroke-width="3" fill="none"/>
+ <path d="M920 200 L920 270 L690 337" stroke="#607d9a" stroke-width="3" fill="none"/>
+ <path d="M180 200 L180 270 L415 337" stroke="#607d9a" stroke-width="3" fill="none"/>
+ <rect x="220" y="475" width="660" height="105" rx="16" fill="#fff3df" stroke="#d7a34c" stroke-width="2"/>
+ <text x="550" y="515" font-weight="700" fill="#75460b" font-size="22">OpenGL ES upload and draw</text>
+ <text x="550" y="550" fill="#75460b">FloatBuffers + ShortBuffer → attributes → GL_TRIANGLES</text>
+ <path d="M550 385 L550 465" stroke="#607d9a" stroke-width="3" fill="none"/>
+</g>
+<text x="42" y="615" font-family="Arial,sans-serif" font-size="17" fill="#52657a">Validate array lengths, triangle counts and index bounds before the data reaches the GL thread.</text>
+</svg>
