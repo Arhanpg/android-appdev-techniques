@@ -12,7 +12,7 @@ The lecture screenshots add a touch-event implementation and the first point-lig
 
 > **Visual guides:** [Animation and touch rotation](assets/animation-lighting/animation-and-touch.svg) · [Point versus directional light](assets/animation-lighting/point-vs-directional-light.svg) · [Diffuse reflection and surface normals](assets/animation-lighting/lambert-diffuse-and-normals.svg) · [Distance attenuation](assets/animation-lighting/light-attenuation.svg) · [Ambient, diffuse and Phong specular](assets/animation-lighting/phong-lighting-model.svg)
 >
-> **Source inventory:** [Project files and provenance](source-snapshots/README.md) · [Touch rotation extension](source-snapshots/extensions/TouchRotationMyView.java) · [Corrected ES 2.0 lighting shaders](shader-reference/) · [CPU-side lighting equations](code-examples/LightingMath.java) · [Equation tests](code-examples/LightingMathTest.java)
+> **Source inventory:** [Project files and provenance](source-snapshots/README.md) · [File-by-file code walkthrough](source-snapshots/Code-Walkthrough.md) · [Touch rotation extension](source-snapshots/extensions/TouchRotationMyView.java) · [Corrected ES 2.0 lighting shaders](shader-reference/) · [CPU-side lighting equations](code-examples/LightingMath.java) · [Equation tests](code-examples/LightingMathTest.java)
 
 ---
 
