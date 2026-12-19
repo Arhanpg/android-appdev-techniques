@@ -50,3 +50,16 @@ These JUnit tests do not validate bitmap providers, Android lifecycle, EGL conte
 The textured-phong.vert/.frag pair passes UVs to the fragment shader, optionally samples a 2D texture, multiplies the textured base colour by ambient/diffuse illumination, adds a separate Phong specular term, and preserves base alpha for a later blend pass.
 
 The renderer still needs to bind a texture object to a texture unit and assign that unit number to uTextureSampler. The sampler value is not a texture object ID.
+
+
+## TextureUnitBinding.java
+
+Binds a texture object to a selected texture unit and points a sampler uniform to the matching integer unit index. This makes the difference between a texture object ID, a unit enum such as GL_TEXTURE1 and a sampler integer explicit. It validates the unit against GL_MAX_COMBINED_TEXTURE_IMAGE_UNITS.
+
+Call it on the GL thread after the shader program is active. For the lecture's sample, bind the world, sun and connector textures to units 0, 1 and 2 before their respective draw calls, and set the corresponding sampler uniform.
+
+## TransparencyRenderPass.java
+
+Provides straight-alpha state helpers for opaque and transparent passes. The caller must still draw opaque objects first and sort transparent objects approximately back-to-front. The helper keeps depth testing enabled, disables depth writes during the transparent pass and restores depth writes afterwards.
+
+It does not solve intersecting transparent geometry or perform object sorting. It also assumes straight-alpha texture data; premultiplied-alpha assets require matching blend factors.
