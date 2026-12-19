@@ -393,6 +393,30 @@ The word discard is important. It tells the graphics pipeline that this fragment
 
 The alpha threshold of 0.1 is an example from the lecture. A larger threshold removes more faint pixels; a smaller threshold preserves more semi-transparent edge pixels.
 
+## 5.3 Keep texture alpha when combining with lighting
+
+The lecture's textured Gorilla example can also keep the lighting terms from the Phong lesson. The important rule is to preserve the sampled texture alpha when writing the final fragment:
+
+~~~glsl
+vec4 textureColor = texture2D(
+    uTextureSampler,
+    vTextureCoordinate
+);
+
+if (textureColor.a < 0.1) {
+    discard;
+}
+
+vec3 litRgb =
+    textureColor.rgb * vLightWeighting
+    + diffuseColor.rgb
+    + specularColor.rgb;
+
+gl_FragColor = vec4(litRgb, textureColor.a);
+~~~
+
+The RGB channels receive the lighting contribution while the alpha channel continues to describe the image mask. In a real material, the diffuse and specular terms should be scaled and clamped according to the lighting model; do not accidentally replace the texture's transparency with an opaque alpha value.
+
 ## 5.3 Alpha cutout is not the same as blending
 
 Alpha cutout produces a binary decision:
