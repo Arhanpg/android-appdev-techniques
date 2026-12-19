@@ -517,7 +517,7 @@ The overlapping region becomes purple. This is the same visual principle as the 
 
 For a normalised colour buffer, values are ultimately clamped to its representable range.
 
-## 6.3 Source-alpha and destination-alpha factors
+## 6.4 Source-alpha and destination-alpha factors
 
 The factor GL_SRC_ALPHA is the alpha component of the source fragment:
 
