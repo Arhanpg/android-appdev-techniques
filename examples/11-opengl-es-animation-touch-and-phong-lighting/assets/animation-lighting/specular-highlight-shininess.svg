@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="t d">
+<title id="t">Phong specular reflection and shininess exponent</title><desc id="d">Surface point with normal, light direction, reflected ray and view direction. Three curves illustrate wider highlights for low shininess and narrower highlights for high shininess.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#315d7a"/></marker></defs>
+<rect width="1200" height="680" rx="22" fill="#fbfcfe"/><text x="48" y="56" font-family="Arial" font-size="32" font-weight="700" fill="#173b56">Specular reflection: alignment and shininess</text>
+<g transform="translate(35 105)">
+ <path d="M25 365L510 365L560 405L75 405Z" fill="#d9e8f0" stroke="#47728a" stroke-width="3"/>
+ <circle cx="275" cy="365" r="8" fill="#173b56"/>
+ <g stroke="#315d7a" stroke-width="4" fill="none" marker-end="url(#a)">
+  <path d="M275 365L275 105"/><path d="M275 365L120 120"/><path d="M275 365L415 120"/><path d="M275 365L445 250"/>
+ </g>
+ <g font-family="Arial" font-size="23" font-weight="700" fill="#173b56"><text x="290" y="110">N</text><text x="88" y="105">L</text><text x="420" y="105">R = reflect(−L,N)</text><text x="450" y="255">V</text></g>
+ <text x="35" y="470" font-family="Arial" font-size="24" fill="#285a78">Iₛ = kₛ Lₛ max(R · V, 0)ᵅ</text>
+ <text x="35" y="515" font-family="Arial" font-size="19" fill="#58768b">kₛ sets highlight strength; α sets highlight concentration.</text>
+</g>
+<g transform="translate(625 120)">
+ <text x="0" y="20" font-family="Arial" font-size="24" font-weight="700" fill="#173b56">Highlight profile as angle φ changes</text>
+ <path d="M45 410H515M280 55V410" fill="none" stroke="#395b73" stroke-width="3"/>
+ <g stroke="#e0e8ee" stroke-width="1"><path d="M45 320H515M45 230H515M45 140H515"/><path d="M135 55V410M415 55V410"/></g>
+ <path d="M45 405 C140 390 195 300 280 95 C365 300 420 390 515 405" fill="none" stroke="#d69a32" stroke-width="5"/>
+ <path d="M45 410 C200 410 235 320 280 80 C325 320 360 410 515 410" fill="none" stroke="#4389ae" stroke-width="5"/>
+ <path d="M45 410 C240 410 260 360 280 60 C300 360 320 410 515 410" fill="none" stroke="#459a72" stroke-width="5"/>
+ <g font-family="Arial" font-size="18" fill="#49677d"><text x="20" y="416">0</text><text x="28" y="145">High</text><text x="252" y="445">φ = 0</text><text x="470" y="445">φ</text><text x="290" y="75">peak</text></g>
+ <g font-family="Arial" font-size="19" fill="#173b56"><path d="M55 495H85" stroke="#d69a32" stroke-width="5"/><text x="95" y="502">Low α — broad</text><path d="M245 495H275" stroke="#4389ae" stroke-width="5"/><text x="285" y="502">Medium α</text><path d="M400 495H430" stroke="#459a72" stroke-width="5"/><text x="440" y="502">High α — narrow</text></g>
+</g>
+<text x="48" y="635" font-family="Arial" font-size="17" fill="#6d8596">Conceptual normalised profiles. All curves reach the same peak at perfect reflection/view alignment.</text></svg>
