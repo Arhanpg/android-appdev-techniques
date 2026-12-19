@@ -21,3 +21,31 @@ The JUnit tests cover:
 - a maximum Phong highlight when the reflected light and view directions align.
 
 These tests verify the equations only. They do not test Android lifecycle, OpenGL shader compilation, buffer binding, rasterization or visual output.
+
+## PhongLightingModel.java
+
+A CPU-side implementation of the exact model used in the specular/Phong lesson:
+
+- one global ambient contribution, evaluated once;
+- each point light contributes an attenuated Lambert diffuse term;
+- each point light contributes an attenuated Phong specular term;
+- a back-facing light contributes neither direct term;
+- all returned RGB values remain unclamped linear values so the caller can choose its display/tone-mapping policy.
+
+The nested Material class stores base, ambient, diffuse and specular RGB coefficients plus shininess. The Light class stores eye-space position, diffuse/specular light colours and (a,b,c) attenuation coefficients.
+
+Inputs passed to evaluate() must be expressed in one coordinate space. The corresponding GLSL reference uses eye space.
+
+## MultiLightUniformData.java
+
+Packs two point lights into contiguous float arrays matching the GLSL vec3 arrays. The positions must already be in eye space. An unused light slot is disabled with zero diffuse/specular colours and a safe constant attenuation denominator.
+
+The two-light cap is deliberate: it keeps the sample conservative for the OpenGL ES 2.0 minimum fragment uniform budget. Query GL_MAX_FRAGMENT_UNIFORM_VECTORS and verify shader linking before increasing the cap on a particular device.
+
+## New tests
+
+- PhongLightingModelTest.java checks ambient being added once, accumulation of a second direct light, suppression of back-facing direct light, and a Lambert diffuse sample.
+- MultiLightUniformDataTest.java checks packed vec3 layout, safe disabled slots and rejection beyond the shader's maximum.
+- LightingMathTest.java continues to check inverse-square falloff, polynomial attenuation, Lambert response, Phong alignment and invalid inputs.
+
+These CPU tests do not test Android view lifecycle, EGL context creation, GLSL compilation/linking, GPU rendering or visual appearance. Those still need to be validated in an Android build and emulator/device.
