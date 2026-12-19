@@ -1,5 +1,7 @@
 # Source snapshots and archive provenance — Module 11
 
+See the [file-by-file code walkthrough](Code-Walkthrough.md) for the lifecycle and method-by-method explanation of the preserved implementations.
+
 This folder preserves the core source files that the animation, dual-axis rotation and Phong-lighting explanations discuss. The three Android projects are kept separate because their Java package names and implementation stages differ.
 
 ## 1. animation-baseline/
