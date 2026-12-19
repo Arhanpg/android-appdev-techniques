@@ -12,7 +12,7 @@ The lecture screenshots add a touch-event implementation and the first point-lig
 
 > **Visual guides:** [Animation and touch rotation](assets/animation-lighting/animation-and-touch.svg) · [Point versus directional light](assets/animation-lighting/point-vs-directional-light.svg) · [Diffuse reflection and surface normals](assets/animation-lighting/lambert-diffuse-and-normals.svg) · [Distance attenuation](assets/animation-lighting/light-attenuation.svg) · [Ambient, diffuse and Phong specular](assets/animation-lighting/phong-lighting-model.svg)
 >
-> **Source inventory:** [Project files and provenance](source-snapshots/README.md) · [Touch rotation extension](source-snapshots/extensions/TouchRotationMyView.java) · [Corrected ES 2.0 lighting shaders](shader-reference/)
+> **Source inventory:** [Project files and provenance](source-snapshots/README.md) · [Touch rotation extension](source-snapshots/extensions/TouchRotationMyView.java) · [Corrected ES 2.0 lighting shaders](shader-reference/) · [CPU-side lighting equations](code-examples/LightingMath.java) · [Equation tests](code-examples/LightingMathTest.java)
 
 ---
 
@@ -1022,6 +1022,8 @@ The uploaded Phong Sphere.java contains stages 3–5 in one shader.
 | ByteBuffer.allocateDirect | Allocates native-facing direct memory for GPU attributes/indices |
 | FloatBuffer | Provides typed access to the packed float arrays |
 | Math.sin / Math.cos | Evaluates latitude/longitude sphere coordinates |
+| LightingMath | CPU-side, testable inverse-square, attenuation, Lambert and Phong equations |
+| JUnit 4 | Verifies numerical lighting examples without requiring a GL context |
 | Arrays.copyOf | Trims oversized temporary arrays to the number of generated values |
 
 No 3D game engine is used. The source explicitly builds the geometry and shaders.
@@ -1043,6 +1045,21 @@ buffer.position(0);
 Each float occupies 4 bytes. Setting native byte order makes the representation match the platform's native convention. Setting position back to zero makes the next native read begin at the first element.
 
 The Phong Sphere.java uses a heap IntBuffer for indices. A robust implementation should use a direct ByteBuffer-backed IntBuffer (or a ShortBuffer if using 16-bit indices).
+
+
+## 17.1 CPU-side equation helpers and tests
+
+The module includes code-examples/LightingMath.java. It separates the small mathematical equations from Android and GLES so they can be tested without creating an EGL context.
+
+| Method | Calculation | Why it exists |
+|---|---|---|
+| inverseSquareWeight(d, I0) | I0 / max(d², ε) | Demonstrates the distance-only point-source stage |
+| attenuation(d, a, b, c) | 1 / max(a + bd + cd², ε) | Implements the tunable falloff curve |
+| lambertDiffuse(N, L) | max(normalize(N) · normalize(L), 0) | Tests orientation-dependent diffuse response |
+| phongSpecular(N, L, V, p) | max(reflect(−L,N) · V, 0)^p | Tests the Phong highlight lobe |
+| normalize3(v) | v / ||v|| | Ensures dot products use unit directions |
+
+LightingMathTest.java checks representative aligned/back-facing vectors, distance falloff and a maximum Phong highlight. These are CPU-side formula tests, not GPU screenshot or Android instrumentation tests.
 
 ---
 
