@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="t d">
+<title id="t">Ambient diffuse and Phong specular lighting model</title><desc id="d">A point on a surface has normal N, light direction L, view direction V and reflected-light direction R. Ambient, diffuse and specular components combine into a final colour.</desc>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#355b78"/></marker></defs>
+<rect width="1200" height="660" rx="22" fill="#fafcfe"/><text x="48" y="55" font-family="Arial" font-size="32" font-weight="700" fill="#173b56">Phong reflection model</text>
+<g transform="translate(70 115)">
+ <path d="M80 390Q275 340 500 390L500 450L80 450Z" fill="#bcdce9" stroke="#386983" stroke-width="3"/>
+ <circle cx="285" cy="380" r="8" fill="#173b56"/>
+ <g stroke="#355b78" stroke-width="4" fill="none" marker-end="url(#arr)">
+  <path d="M285 380L150 120"/><path d="M285 380L430 135"/><path d="M285 380L285 150"/><path d="M285 380L450 300"/>
+ </g>
+ <g font-family="Arial" font-size="24" font-weight="700" fill="#173b56"><text x="120" y="105">L</text><text x="440" y="125">V</text><text x="298" y="150">N</text><text x="460" y="305">R</text></g>
+ <text x="70" y="500" font-family="Arial" font-size="20" fill="#49677d">R = reflect(−L, N)</text>
+</g>
+<g transform="translate(650 115)" font-family="Arial">
+ <rect x="0" y="0" width="495" height="110" rx="16" fill="#edf4f8" stroke="#c3d4df" stroke-width="2"/>
+ <text x="25" y="40" font-size="25" font-weight="700" fill="#245b7a">Ambient</text><text x="25" y="80" font-size="24" fill="#245b7a">Cₐ = Cₘ ⊙ Lₐ</text>
+ <rect x="0" y="130" width="495" height="110" rx="16" fill="#eef7ee" stroke="#bfd9c1" stroke-width="2"/>
+ <text x="25" y="170" font-size="25" font-weight="700" fill="#2e7044">Diffuse</text><text x="25" y="210" font-size="22" fill="#2e7044">Cᵈ = Cₘ ⊙ Lᵈ × max(N·L,0) × A(d)</text>
+ <rect x="0" y="260" width="495" height="125" rx="16" fill="#fff4e3" stroke="#e8d0a5" stroke-width="2"/>
+ <text x="25" y="300" font-size="25" font-weight="700" fill="#88560f">Phong specular</text><text x="25" y="342" font-size="22" fill="#88560f">Cˢ = Lˢ × max(R·V,0)^p × A(d)</text>
+ <rect x="0" y="405" width="495" height="75" rx="16" fill="#e9edf6" stroke="#b9c3d7" stroke-width="2"/>
+ <text x="25" y="450" font-size="24" font-weight="700" fill="#2b426c">Final = ambient + diffuse + specular</text>
+</g>
+<text x="50" y="620" font-family="Arial" font-size="18" fill="#49677d">Phong compares reflected light R with view V; Blinn–Phong compares the halfway vector H with normal N.</text></svg>
