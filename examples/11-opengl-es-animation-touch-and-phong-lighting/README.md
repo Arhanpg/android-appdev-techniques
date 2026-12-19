@@ -733,6 +733,59 @@ For a general connector, calculate a normal from its actual local geometry or de
 
 The RotateObject archive writes some normal arrays using the translated vertex coordinates, including the vertical offset. Those arrays are useful for studying the intended data layout, but the values are not geometrically correct normals for all translated sphere and connector vertices.
 
+### 11.3.1 How the uploaded ArbitraryShape creates its connector
+
+The RotateObject archive calls createSphere(2, 30, 30), then sets dist = 3. The same latitude/longitude parameterisation generates two sphere surfaces:
+
+\[
+P_{upper}=(2x,\;2y+3,\;2z)
+\]
+
+\[
+P_{lower}=(2x,\;2y-3,\;2z)
+\]
+
+The sphere centres are therefore (0,3,0) and (0,−3,0). Each surface has:
+
+\[
+(30+1)(30+1)=961\text{ vertices}
+\]
+
+and:
+
+\[
+30\cdot30\cdot6=5400\text{ indices}
+\]
+
+The index count is six because each grid cell is a quad split into two triangles.
+
+The source also extracts four circular vertex rings while it is generating the sphere coordinates:
+
+| Ring group | Source condition | Y-coordinate construction | Purpose |
+|---|---|---|---|
+| 0 | upper sphere row 20 | 2y + 3 | upper sphere connector boundary |
+| 1 | row 15 | y + 0.2·dist | upper-middle connector section |
+| 2 | row 10 | y − 0.1·dist | lower-middle connector section |
+| 3 | lower sphere row 20 | −2y − 3 | lower sphere connector boundary |
+
+For each ring group, the loop stores 31 points (one for each longitude including the duplicated seam point). Four groups therefore contain 124 connector vertices.
+
+The connector index builder joins each adjacent ring pair. Every longitudinal segment forms one quad, split into two triangles. There are three ring-to-ring bands:
+
+\[
+3\cdot30\cdot2=180\text{ triangles}
+\]
+
+\[
+180\cdot3=540\text{ indices}
+\]
+
+This is a useful procedural-mesh strategy: first sample cross-section loops, then bridge adjacent loops with indexed triangle strips/quads.
+
+The source separately stores positions, colors and a normal-like array for each object section. The draw method binds the corresponding position/color buffer and draws the sphere, second sphere and connector in separate calls.
+
+**Normal caveat:** the uploaded code fills several normal values from the vertex positions, including their vertical offsets. For a translated sphere, the outward normal should be calculated relative to that sphere's centre, not relative to the world origin. For the connector's ring surfaces, normals should be derived from the connector geometry/parameterisation. The normal arrays are not actually consumed by this version's shader: its vertex shader only passes vertex position/color and its fragment shader writes the colour directly.
+
 ## 11.4 Normal buffers must match vertex buffers
 
 If a vertex buffer contains N vertices, its normal buffer must contain N three-component normals in the same vertex order:
