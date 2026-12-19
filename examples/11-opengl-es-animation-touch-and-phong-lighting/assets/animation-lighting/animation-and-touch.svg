@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="t d">
+<title id="t">Animation and touch-driven 3D rotation</title><desc id="d">A 3D cube is rotated by X and Y model matrices. A finger drag maps horizontal pixels to Y angle and vertical pixels to X angle.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#375b78"/></marker><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8de2f5"/><stop offset="1" stop-color="#2d83ad"/></linearGradient></defs>
+<rect width="1200" height="660" rx="22" fill="#f7fafc"/><text x="48" y="55" font-family="Arial" font-size="32" font-weight="700" fill="#173b56">Model animation and touch input</text>
+<g transform="translate(90 125)">
+ <path d="M165 100L300 52L420 120L282 172Z" fill="#a5d9e9" stroke="#285774" stroke-width="3"/>
+ <path d="M165 100L165 255L282 330L282 172Z" fill="#4387a8" stroke="#285774" stroke-width="3"/>
+ <path d="M282 172L420 120L420 270L282 330Z" fill="url(#g)" stroke="#285774" stroke-width="3"/>
+ <g stroke="#375b78" stroke-width="4" fill="none" marker-end="url(#a)"><path d="M282 172L282 20"/><path d="M282 172L470 172"/><path d="M282 172L170 370"/></g>
+ <g font-family="Arial" font-size="22" font-weight="700" fill="#173b56"><text x="294" y="25">Y axis</text><text x="475" y="180">X axis</text><text x="120" y="398">Z axis</text></g>
+ <text x="100" y="455" font-family="Arial" font-size="20" fill="#395b72">M = T · Rᵧ · Rₓ</text>
+</g>
+<g transform="translate(650 120)">
+ <rect x="0" y="0" width="490" height="390" rx="20" fill="#eaf1f7" stroke="#adc3d4" stroke-width="2"/>
+ <text x="28" y="45" font-family="Arial" font-size="25" font-weight="700" fill="#173b56">Finger displacement</text>
+ <circle cx="125" cy="190" r="37" fill="#f4b45e" stroke="#9b5d19" stroke-width="3"/>
+ <circle cx="335" cy="112" r="37" fill="#f4b45e" stroke="#9b5d19" stroke-width="3"/>
+ <path d="M165 178L292 126" stroke="#375b78" stroke-width="5" marker-end="url(#a)"/>
+ <path d="M125 237L125 305" stroke="#375b78" stroke-width="3" marker-end="url(#a)"/>
+ <path d="M335 158L335 228" stroke="#375b78" stroke-width="3" marker-end="url(#a)"/>
+ <text x="185" y="143" font-family="Arial" font-size="20" fill="#173b56">Δx</text>
+ <text x="28" y="335" font-family="Arial" font-size="19" fill="#173b56">ΔY rotation = Δx × sensitivity</text>
+ <text x="28" y="367" font-family="Arial" font-size="19" fill="#173b56">ΔX rotation = Δy × sensitivity</text>
+</g>
+<g font-family="Arial" fill="#49677d" font-size="18"><text x="50" y="590">Timer-driven rotation: θ ← θ + ωΔt</text><text x="650" y="590">Touch-driven rotation: map pixel deltas to degrees</text></g>
+<text x="50" y="625" font-family="Arial" font-size="16" fill="#71899a">Conceptual teaching diagram; exact object geometry and screen layout depend on the app.</text></svg>
