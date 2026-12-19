@@ -21,6 +21,7 @@ public final class MyRenderer implements GLSurfaceView.Renderer {
     private final float[] rotationY = new float[16];
     private final float[] combinedRotation = new float[16];
     private final float[] modelViewMatrix = new float[16];
+    private final float[] translatedModelMatrix = new float[16];
     private final float[] mvpMatrix = new float[16];
 
     private Pyramid pyramid;
@@ -90,10 +91,11 @@ public final class MyRenderer implements GLSurfaceView.Renderer {
         Matrix.setIdentityM(modelMatrix, 0);
         Matrix.translateM(modelMatrix, 0, 0f, 0f, -3f);
         Matrix.multiplyMM(
-                modelMatrix, 0,
+                translatedModelMatrix, 0,
                 modelMatrix, 0,
                 combinedRotation, 0
         );
+        System.arraycopy(translatedModelMatrix, 0, modelMatrix, 0, 16);
 
         Matrix.multiplyMM(
                 modelViewMatrix, 0,
