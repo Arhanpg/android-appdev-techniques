@@ -16,10 +16,11 @@ A practical, learning-focused repository for Android development experiments, im
 | 08 | Advanced 3D Characters & Bézier Surfaces | [examples/08-opengl-es-advanced-3d-characters-bezier-surfaces](examples/08-opengl-es-advanced-3d-characters-bezier-surfaces) | 22-vertex Character A, trigonometric inner contours, indexed letter meshes, cubic Bézier sampling, connected S-curves, surface triangulation, extrusion, Java/Kotlin source review and tests |
 | 09 | Sphere Meshes & Arbitrary 3D Forms | [examples/09-opengl-es-sphere-meshes-arbitrary-3d-forms](examples/09-opengl-es-sphere-meshes-arbitrary-3d-forms) | Spherical coordinates, latitude/longitude grids, indexed sphere triangles, vertex-color gradients, translated sphere patches, ring extraction, polygonal connectors and Java/Kotlin HalfCone source audit |
 | 10 | Comprehensive 3D Logo Project | [examples/10-opengl-es-comprehensive-3d-logo-project](examples/10-opengl-es-comprehensive-3d-logo-project) | AGENTIC CLASSROOM and IMPERIAL custom wordmarks, reusable glyph meshes, 3D extrusion, curve sampling, vertex normals, Blinn–Phong and diffuse lighting, Android UI integration and source-level mesh audit |
+| 11 | Animation, Touch Interaction & Phong Lighting | [examples/11-opengl-es-animation-touch-and-phong-lighting](examples/11-opengl-es-animation-touch-and-phong-lighting) | Timer-driven X/Y rotation, touch-to-angle mapping, GL-thread ownership, point lights, Lambert diffuse, polynomial attenuation, surface normals, ambient and Phong specular reflection; corrected shader references and source audit |
 
 ## How to use the repository
 
-Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. The OpenGL ES modules build on one another: module 06 introduces the pipeline and 2D geometry; module 07 extends it to regular 3D meshes and rotation; module 08 applies the pipeline to irregular letter meshes and Bézier surfaces; module 09 generates parametric sphere meshes and joins sphere sections into more complex forms; module 10 combines these techniques into complete custom 3D logos with lighting and interactive controls.
+Each numbered example is kept separate. Start with its local `README.md` for a guided explanation, then inspect the source file paths and snippets named there. The OpenGL ES modules build on one another: module 06 introduces the pipeline and 2D geometry; module 07 extends it to regular 3D meshes and rotation; module 08 applies the pipeline to irregular letter meshes and Bézier surfaces; module 09 generates parametric sphere meshes and joins sphere sections into more complex forms; module 10 combines these techniques into complete custom 3D logos with lighting and interactive controls; module 11 explores animation, touch interaction and the mathematics and implementation of point-light/Phong shading.
 
 Every module aims to document:
 - exact code worth studying and why it matters
@@ -31,7 +32,7 @@ Every module aims to document:
 
 ## Stack
 
-Kotlin · Android Studio · Android SDK · Android Views / Canvas · OpenGL ES 2.0 · GLSL · AndroidX · Material Components · Linear algebra and graphics mathematics
+Kotlin · Android Studio · Android SDK · Android Views / Canvas · OpenGL ES 2.0 / 3.x · GLSL · AndroidX · Material Components · Linear algebra and graphics mathematics
 
 ---
 
