@@ -223,3 +223,61 @@ The extension uses an ES 3.0 context because the preserved mesh code uses 32-bit
 The shader-reference/ folder contains a distance-only point-light stage and a per-fragment Phong shader. Both keep the position, light and normal in eye space and reserve MVP for clip-space position.
 
 The code-examples/ folder provides pure-Java lighting equations. LightingMathTest verifies the numerical behaviour without requiring Android, EGL or a GPU. It complements, rather than replaces, an Android build and visual inspection.
+
+
+## F. Specular reflection added by the next lecture section
+
+The specular lecture screenshots add a view-dependent lighting term. The important variables are the specular light colour, the light position, the viewer direction, the reflected direction and the shininess exponent.
+
+At each surface point:
+
+1. N is the unit surface normal.
+2. L is the unit vector from the surface point toward the light.
+3. R is the ideal reflection direction: reflect(-L, N).
+4. V is the unit vector from the surface point toward the camera.
+5. The alignment is max(dot(R,V),0).
+6. Raise that alignment to the material shininess exponent alpha.
+7. Multiply by the specular coefficient, light colour and point-light attenuation.
+
+The source-level shader line is conceptually:
+
+~~~glsl
+float specularWeight =
+    attenuation *
+    pow(max(dot(reflectionDirection, viewDirection), 0.0),
+        uMaterialShininess);
+~~~
+
+The Java program obtains program-specific uniform locations with glGetUniformLocation and uploads the specular colour, light position and shininess with glUniform4fv, glUniform3fv and glUniform1f.
+
+The lecture screenshot uses a separate uSpecularLightLocation handle. The uploaded PhongReflection ZIP version uses its common uLightSourceLocation for both diffuse and specular light calculations. The dedicated lesson calls out this difference rather than treating the screenshot and archive as byte-for-byte identical.
+
+## G. Full Phong model and multiple point lights
+
+The final lecture screenshot combines:
+
+- ambient material/light response;
+- direct diffuse response from each point light;
+- direct specular response from each point light.
+
+The course equation places ambient outside the summation:
+
+~~~text
+I = ka La
+    + sum over point lights m [
+        attenuation(qm) *
+        ( kd Ld,m max(N dot Lm, 0)
+        + ks Ls,m max(Rm dot V, 0)^alpha )
+      ]
+~~~
+
+The corresponding implementation references are:
+
+- shader-reference/multi-light-phong.vert — passes eye-space position, normal and material colour to the fragment shader;
+- shader-reference/multi-light-phong.frag — loops over two fixed point-light slots and accumulates attenuated diffuse and specular terms; global ambient is added once;
+- code-examples/PhongLightingModel.java — CPU-side implementation of the same ambient + sum-of-direct-lights model;
+- code-examples/MultiLightUniformData.java — packs light positions, diffuse colours, specular colours and attenuation vectors into contiguous arrays matching the GLSL vec3 uniform arrays.
+
+The two-light shader cap is an OpenGL ES 2.0 portability choice. The number of uniform vectors available to a fragment shader is limited by the device. Query GL_MAX_FRAGMENT_UNIFORM_VECTORS and inspect link status before raising MAX_POINT_LIGHTS.
+
+The new JUnit sources verify that the ambient term is not duplicated when another point light is added, that back-facing lights contribute no direct diffuse/specular term, and that the uniform arrays are packed in the expected order.
