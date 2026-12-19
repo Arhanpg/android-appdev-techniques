@@ -1330,6 +1330,7 @@ The multi-light GLSL example fixes its maximum at two point lights to keep the u
 
 ## Related modules
 
+- [12 — Texture Mapping, Multiple Objects, Transparency and Interactive Zoom](../12-opengl-es-texture-mapping-multi-object-transparency/README.md)
 - [06 — OpenGL ES 2D Shape Rendering](../06-opengl-es-2d-shapes/README.md)
 - [07 — 3D Pyramids, Per-Vertex Color, Indexed Cubes and Rotation](../07-opengl-es-3d-pyramid-indexed-cube-rotation/README.md)
 - [08 — Advanced 3D Characters and Bézier Surfaces](../08-opengl-es-advanced-3d-characters-bezier-surfaces/README.md)
