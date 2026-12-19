@@ -16,7 +16,7 @@ This folder contains the Java source and Android resource layout for the pyramid
 1. Create an Android application project using Java and an Empty Views Activity.
 2. Use an Android SDK level compatible with your Android Studio installation. The sample requires OpenGL ES 2.0.
 3. Copy the five Java files into the package path **com/bennyplo/designgraphicswithopengl/** under **app/src/main/java/**.
-4. Copy **angkor.jpg** into **app/src/main/res/drawable/**. Keep the resource name lower-case.
+4. From the Module 13 folder, run `python prepare_angkor_texture.py --course-zip COURSE_ZIP_PATH`. This extracts the original `angkor.jpg` into `sample-app/app/src/main/res/drawable/`. Keep the resource name lower-case.
 5. Merge the GLES 2.0 uses-feature declaration from this folder's AndroidManifest.xml into your app manifest, and set MainActivity as the launcher activity.
 6. Run on an Android emulator or device that supports OpenGL ES 2.0.
 
@@ -37,4 +37,4 @@ Copy **PyramidMeshTest.java** to the matching **app/src/test/java/** package and
 
 ## Texture asset provenance
 
-The original uploaded course ZIP includes a 3024 × 3024 angkor.jpg resource. The repository version is a 512 × 512 optimised copy from that same image so the sample stays quick to clone. Replace it with the original file if you want full source resolution.
+The original uploaded course ZIP includes a 3024 × 3024 angkor.jpg resource. The binary photo is not duplicated as a re-encoded copy in the repository. The extraction script places the exact 3024 × 3024 resource from the course ZIP into the Android drawable folder and verifies its original SHA-256 checksum.
