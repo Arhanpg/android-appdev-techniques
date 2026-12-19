@@ -22,6 +22,9 @@ public final class LightingMath {
         requireNonNegative(a, "constant attenuation");
         requireNonNegative(b, "linear attenuation");
         requireNonNegative(c, "quadratic attenuation");
+        if (a == 0.0f && b == 0.0f && c == 0.0f) {
+            throw new IllegalArgumentException("At least one attenuation coefficient must be positive");
+        }
 
         float denominator = a + b * distance + c * distance * distance;
         return 1.0f / Math.max(denominator, EPSILON);
@@ -41,7 +44,9 @@ public final class LightingMath {
             float[] directionToViewer,
             float shininess
     ) {
-        requireNonNegative(shininess, "shininess");
+        if (Float.isNaN(shininess) || Float.isInfinite(shininess) || shininess <= 0.0f) {
+            throw new IllegalArgumentException("shininess must be finite and positive");
+        }
 
         float[] n = normalize3(normal);
         float[] l = normalize3(directionToLight);
@@ -86,6 +91,11 @@ public final class LightingMath {
     private static void requireVector3(float[] vector, String name) {
         if (vector == null || vector.length < 3) {
             throw new IllegalArgumentException(name + " must contain at least three components");
+        }
+        for (int i = 0; i < 3; i++) {
+            if (Float.isNaN(vector[i]) || Float.isInfinite(vector[i])) {
+                throw new IllegalArgumentException(name + " components must be finite");
+            }
         }
     }
 
