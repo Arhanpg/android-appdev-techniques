@@ -917,3 +917,7 @@ The immediate next step is to implement and run the textured globe on an Android
 \]
 
 Once this data flow is clear, a textured globe is no longer a mysterious graphics effect. It is a mesh with an extra per-vertex attribute, an uploaded GPU image, a sampler binding and a fragment-shader lookup.
+
+## Next module
+
+- [13 — Textured 3D Pyramid: Angkor Wat](../13-opengl-es-textured-pyramid-angkor-wat/README.md)
