@@ -2,6 +2,8 @@
 
 This companion lesson continues Module 11 after ambient and diffuse reflection. It explains the lecture material on shiny surfaces, the specular coefficient, reflection/view vectors, the shininess exponent, attenuation, and the combined multi-light Phong model.
 
+**Visual guides:** [Specular highlight and shininess](assets/animation-lighting/specular-highlight-shininess.svg) · [Multi-light Phong accumulation](assets/animation-lighting/multi-light-phong-sum.svg) · [Ambient/diffuse/specular overview](assets/animation-lighting/phong-lighting-model.svg).
+
 A surface point can receive three conceptually different contributions:
 
 1. **Ambient:** a simple approximation of background/environment illumination.
@@ -383,7 +385,7 @@ The screenshots name the light components:
 - Ld: diffuse component of the light;
 - Ls: specular component of the light.
 
-The corresponding material coefficients are ka, kd and ks for ambient, diffuse and specular reflection respectively.
+The corresponding material coefficients are ka, kd and ks for ambient, diffuse and specular reflection respectively. The lecture presents the conventional normalised coefficient range as 0 ≤ ka,kd,ks ≤ 1 (per RGB channel when coefficients are colours). These coefficients control the material response; they are not the same quantities as the light-source colours La, Ld and Ls. The shininess exponent alpha is a separate positive parameter and is not restricted to this interval.
 
 The ambient intensity is:
 
