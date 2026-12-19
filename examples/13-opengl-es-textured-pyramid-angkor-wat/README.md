@@ -678,3 +678,7 @@ The cleaned sample preserves that layout and the requested 30° rotations. It im
 The mesh unit tests verify the 36 position floats, 24 UV floats, 12 triangle vertices, repeated apex UV and face-by-face mapping. They do not replace an Android build or visual emulator check.
 
 **Not yet verified:** complete Android Studio Gradle build, shader execution on a physical device, and pixel-by-pixel comparison with the Coursera reference screenshot. Those require running the sample in Android Studio/emulator with an installed Android SDK.
+
+## Next module
+
+- [14 — Multiple 3D Objects, Face Culling & Alpha Blending](../14-opengl-es-multi-object-culling-alpha-blending/README.md)
