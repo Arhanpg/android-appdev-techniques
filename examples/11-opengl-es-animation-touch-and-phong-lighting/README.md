@@ -1297,6 +1297,37 @@ For 30 latitudes and 30 longitudes, V = 31×31 = 961 vertices and I = 6×30×30 
 
 **OpenGL threading:** keep graphics operations on the GL thread and explicitly hand off state changes from Android UI/timer threads.
 
+## 22. Specular reflection and the complete Phong model
+
+The next lesson introduces shiny materials and combines ambient, diffuse and specular components into a complete classic Phong illumination model.
+
+Read the dedicated [Specular Reflection and Phong Model lesson](Specular-and-Phong-Reflection.md). It derives the reflection vector, view vector, angle phi, specular coefficient ks, shininess exponent alpha, attenuation and multi-light summation; then traces the lecture's GLSL and Java uniform code and explains important implementation pitfalls.
+
+The core specular equation is:
+
+\[
+I_s=A(q)k_sL_s\max(R\cdot V,0)^\alpha
+\]
+
+Remember the two independent material controls: ks changes the highlight amplitude, while alpha changes its angular width. Higher alpha produces a narrower highlight without changing the peak at perfect alignment.
+
+The combined multi-light model follows the course screenshot:
+
+\[
+I=k_aL_a+\sum_{m=1}^{M}A(q_m)\left[
+k_dL_{d,m}\max(N\cdot L_m,0)+
+k_sL_{s,m}\max(R_m\cdot V,0)^\alpha
+\right]
+\]
+
+The ambient term is added once; each point light contributes its own attenuated diffuse and specular terms.
+
+**New visual guides:** [Specular highlight and shininess](assets/animation-lighting/specular-highlight-shininess.svg) · [Multi-light Phong accumulation](assets/animation-lighting/multi-light-phong-sum.svg).
+
+**New executable references:** [multi-light GLSL shaders](shader-reference/multi-light-phong.frag) · [CPU Phong reference](code-examples/PhongLightingModel.java) · [uniform-array packer](code-examples/MultiLightUniformData.java) · [tests](code-examples/).
+
+The multi-light GLSL example fixes its maximum at two point lights to keep the uniform budget conservative for the OpenGL ES 2.0 minimum fragment-uniform limits. Devices with higher limits may raise the constant after querying their capabilities and checking shader-link status.
+
 ## Related modules
 
 - [06 — OpenGL ES 2D Shape Rendering](../06-opengl-es-2d-shapes/README.md)
