@@ -11,14 +11,11 @@ This folder contains the Java source and Android resource layout for the pyramid
 - **PyramidMesh.java** — fixed vertex and UV arrays, isolated for inspection and unit testing.
 - **res/drawable/angkor.jpg** — the Angkor Wat photo used for the four side faces.
 
-## Add to Android Studio
+## Build with Android Studio
 
-1. Create an Android application project using Java and an Empty Views Activity.
-2. Use an Android SDK level compatible with your Android Studio installation. The sample requires OpenGL ES 2.0.
-3. Copy the five Java files into the package path **com/bennyplo/designgraphicswithopengl/** under **app/src/main/java/**.
-4. From the Module 13 folder, run `python prepare_angkor_texture.py --course-zip COURSE_ZIP_PATH`. This extracts the original `angkor.jpg` into `sample-app/app/src/main/res/drawable/`. Keep the resource name lower-case.
-5. Merge the GLES 2.0 uses-feature declaration from this folder's AndroidManifest.xml into your app manifest, and set MainActivity as the launcher activity.
-6. Run on an Android emulator or device that supports OpenGL ES 2.0.
+This folder is a minimal Android Gradle project. Open `sample-app/` directly in Android Studio. Use JDK 17, Gradle 8.7-compatible tooling and Android SDK Platform 35; the application requests an OpenGL ES 2.0 context.
+
+Before syncing/building, go to the Module 13 folder and run `python prepare_angkor_texture.py --course-zip COURSE_ZIP_PATH`. This extracts the original `angkor.jpg` into `sample-app/app/src/main/res/drawable/`. Keep the resource name lower-case. Then allow Gradle sync and run the `app` configuration on an Android emulator/device that supports OpenGL ES 2.0.
 
 The source archive used a 2019 Android Gradle Plugin and support-library setup. Those old build files and generated build outputs are intentionally not copied as a new project template. Use the Gradle and Android Gradle Plugin versions supported by your installed Android Studio.
 
