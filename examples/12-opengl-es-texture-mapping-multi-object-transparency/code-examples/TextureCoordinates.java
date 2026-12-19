@@ -14,7 +14,7 @@ public final class TextureCoordinates {
             boolean flipV
     ) {
         validateSegments(latitudeSegments, longitudeSegments);
-        int vertexCount = (latitudeSegments + 1) * (longitudeSegments + 1);
+        int vertexCount = checkedVertexCount(latitudeSegments, longitudeSegments);
         float[] uv = new float[vertexCount * 2];
         int index = 0;
 
@@ -41,7 +41,7 @@ public final class TextureCoordinates {
             boolean flipV
     ) {
         validateSegments(sectionCount, longitudeSegments);
-        int vertexCount = (sectionCount + 1) * (longitudeSegments + 1);
+        int vertexCount = checkedVertexCount(sectionCount, longitudeSegments);
         float[] uv = new float[vertexCount * 2];
         int index = 0;
 
@@ -62,9 +62,15 @@ public final class TextureCoordinates {
         if (verticalSegments <= 0 || longitudeSegments <= 0) {
             throw new IllegalArgumentException("segment counts must be positive");
         }
-        long vertexCount = (long) (verticalSegments + 1) * (longitudeSegments + 1);
+        checkedVertexCount(verticalSegments, longitudeSegments);
+    }
+
+    private static int checkedVertexCount(int verticalSegments, int longitudeSegments) {
+        long vertexCount = ((long) verticalSegments + 1L)
+                * ((long) longitudeSegments + 1L);
         if (vertexCount > Integer.MAX_VALUE / 2) {
             throw new IllegalArgumentException("mesh is too large for a Java float array");
         }
+        return (int) vertexCount;
     }
 }
