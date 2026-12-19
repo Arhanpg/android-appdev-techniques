@@ -1,6 +1,7 @@
 package com.example.opengl.lesson14
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MultiObjectBlendMathTest {
@@ -74,4 +75,37 @@ class MultiObjectBlendMathTest {
         assertEquals(36 * 3, Cube3DObject.CUBE_VERTICES.size)
         assertEquals(12 * 3, Pyramid3DObject.PYRAMID_VERTICES.size)
     }
+    @Test
+    fun cubeAndPyramidTrianglesUseOutwardWinding() {
+        assertOutwardWinding(Cube3DObject.CUBE_VERTICES)
+        assertOutwardWinding(Pyramid3DObject.PYRAMID_VERTICES)
+    }
+
+    private fun assertOutwardWinding(vertices: FloatArray) {
+        assertEquals(0, vertices.size % 9)
+        for (start in vertices.indices step 9) {
+            val ax = vertices[start]
+            val ay = vertices[start + 1]
+            val az = vertices[start + 2]
+            val ux = vertices[start + 3] - ax
+            val uy = vertices[start + 4] - ay
+            val uz = vertices[start + 5] - az
+            val vx = vertices[start + 6] - ax
+            val vy = vertices[start + 7] - ay
+            val vz = vertices[start + 8] - az
+
+            val nx = uy * vz - uz * vy
+            val ny = uz * vx - ux * vz
+            val nz = ux * vy - uy * vx
+            val cx = (ax + vertices[start + 3] + vertices[start + 6]) / 3f
+            val cy = (ay + vertices[start + 4] + vertices[start + 7]) / 3f
+            val cz = (az + vertices[start + 5] + vertices[start + 8]) / 3f
+
+            assertTrue(
+                "Triangle at float offset $start must point away from the mesh origin.",
+                nx * cx + ny * cy + nz * cz > 0f
+            )
+        }
+    }
+
 }
