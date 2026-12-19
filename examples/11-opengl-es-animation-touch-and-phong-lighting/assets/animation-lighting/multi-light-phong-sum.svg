@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="t d">
+<title id="t">Multi-light Phong illumination accumulation</title><desc id="d">Two point lights produce separate attenuated diffuse and specular contributions at a surface point. Their direct terms are summed and one global ambient term is added once.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#315d7a"/></marker></defs>
+<rect width="1200" height="680" rx="22" fill="#fafcfe"/><text x="48" y="55" font-family="Arial" font-size="32" font-weight="700" fill="#173b56">The Phong model with multiple point lights</text>
+<g transform="translate(55 115)">
+ <circle cx="110" cy="130" r="36" fill="#f5c44d" stroke="#ba851c" stroke-width="3"/>
+ <circle cx="400" cy="130" r="36" fill="#8bc7e5" stroke="#38799a" stroke-width="3"/>
+ <text x="62" y="75" font-family="Arial" font-size="23" font-weight="700" fill="#765311">Light 1</text>
+ <text x="355" y="75" font-family="Arial" font-size="23" font-weight="700" fill="#245b78">Light 2</text>
+ <path d="M110 168L238 365M400 168L295 365" stroke="#315d7a" stroke-width="4" fill="none" marker-end="url(#a)"/>
+ <path d="M115 400Q260 345 430 400L430 455H115Z" fill="#c6e0ea" stroke="#47728a" stroke-width="3"/>
+ <circle cx="275" cy="390" r="8" fill="#173b56"/>
+ <path d="M275 390L275 260" stroke="#315d7a" stroke-width="4" marker-end="url(#a)"/>
+ <text x="292" y="270" font-family="Arial" font-size="21" fill="#173b56">N</text>
+ <text x="80" y="510" font-family="Arial" font-size="18" fill="#49677d">Each light has its own Lₘ, qₘ, attenuation, diffuse colour and specular colour.</text>
+</g>
+<g transform="translate(570 115)" font-family="Arial">
+ <rect x="0" y="0" width="560" height="95" rx="16" fill="#eef5fa" stroke="#c2d4df" stroke-width="2"/>
+ <text x="25" y="35" font-size="22" font-weight="700" fill="#245b7a">Global ambient — added once</text>
+ <text x="25" y="72" font-size="26" fill="#245b7a">Cₐ = Kₐ ⊙ Lₐ</text>
+ <rect x="0" y="120" width="560" height="105" rx="16" fill="#fff5e4" stroke="#e8d3ab" stroke-width="2"/>
+ <text x="25" y="158" font-size="22" font-weight="700" fill="#87580f">Light 1 direct contribution</text>
+ <text x="25" y="198" font-size="24" fill="#87580f">A(q₁) × (D₁ + S₁)</text>
+ <rect x="0" y="245" width="560" height="105" rx="16" fill="#edf7f1" stroke="#c3ddcd" stroke-width="2"/>
+ <text x="25" y="283" font-size="22" font-weight="700" fill="#2c714b">Light 2 direct contribution</text>
+ <text x="25" y="323" font-size="24" fill="#2c714b">A(q₂) × (D₂ + S₂)</text>
+ <path d="M280 358V400" stroke="#315d7a" stroke-width="4" marker-end="url(#a)"/>
+ <rect x="0" y="415" width="560" height="105" rx="16" fill="#e8edf7" stroke="#bbc7dc" stroke-width="2"/>
+ <text x="25" y="455" font-size="22" font-weight="700" fill="#2a456b">Final surface illumination</text>
+ <text x="25" y="495" font-size="25" fill="#2a456b">Ambient + Σ direct light terms</text>
+</g>
+<text x="48" y="635" font-family="Arial" font-size="18" fill="#607c90">Dₘ is Lambert diffuse; Sₘ is Phong specular. The point-light attenuation applies separately to each direct-light contribution.</text></svg>
