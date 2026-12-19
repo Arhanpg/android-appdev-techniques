@@ -6,7 +6,7 @@ The goal is to reproduce the exercise: create four triangular side faces, map th
 
 > **Visual guides:** [Pyramid geometry and face order](assets/pyramid-geometry-and-uv.svg) · [How the image maps to all four faces](assets/pyramid-texture-layout.svg)
 
-> **Sample source:** [Android sample folder](sample-app/) · [Pyramid mesh](sample-app/app/src/main/java/com/bennyplo/designgraphicswithopengl/PyramidMesh.java) · [GLES pyramid renderer](sample-app/app/src/main/java/com/bennyplo/designgraphicswithopengl/Pyramid.java) · [Angkor image resource](sample-app/app/src/main/res/drawable/angkor.jpg)
+> **Sample source:** [Android sample folder](sample-app/) · [Extract the original texture](prepare_angkor_texture.py) · [Pyramid mesh](sample-app/app/src/main/java/com/bennyplo/designgraphicswithopengl/PyramidMesh.java) · [GLES pyramid renderer](sample-app/app/src/main/java/com/bennyplo/designgraphicswithopengl/Pyramid.java) · [Angkor image resource](sample-app/app/src/main/res/drawable/angkor.jpg)
 
 ---
 
@@ -67,7 +67,7 @@ The new sample keeps the course's core vertex order and UV layout while correcti
 - Matrix composition is made explicit so the transform order is understandable.
 - The mesh data is isolated in a separate class and covered by unit tests.
 
-The repository includes a 512 × 512 optimised copy of the original 3024 × 3024 JPEG to keep the learning repository lightweight. It is the same source photograph, resized for the on-screen pyramid. You can replace it with the full-resolution image from your original course ZIP without changing the Java code.
+The original 3024 × 3024 JPEG is preserved inside the uploaded course ZIP. To avoid silently substituting a low-resolution or re-encoded image, the repository includes `prepare_angkor_texture.py`, which extracts that exact asset into `sample-app/app/src/main/res/drawable/angkor.jpg` and verifies its SHA-256 checksum. Run the script before building the sample; the Android resource is then available as `R.drawable.angkor`.
 
 ---
 
