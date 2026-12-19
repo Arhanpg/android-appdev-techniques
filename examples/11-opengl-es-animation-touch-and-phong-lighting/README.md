@@ -1,4 +1,4 @@
-# 11. OpenGL ES — Animation, Touch Interaction and Phong Lighting
+# 11. Course 3 — Module 1: OpenGL ES Animation, Touch Interaction and Phong Lighting
 
 This module begins the next course sequence and moves from constructing 3D geometry to **controlling, illuminating and inspecting it interactively**.
 
