@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="t d">
+<title id="t">Polynomial light attenuation</title><desc id="d">Three conceptual attenuation curves compare constant-only, linear and quadratic distance terms. The formula is one divided by a plus b times d plus c times d squared.</desc>
+<rect width="1200" height="650" rx="22" fill="#fbfcfe"/><text x="48" y="55" font-family="Arial" font-size="32" font-weight="700" fill="#173b56">Distance attenuation</text>
+<g transform="translate(125 100)">
+ <path d="M40 430L880 430M40 430L40 40" stroke="#304f68" stroke-width="3"/>
+ <g stroke="#d4e0e9" stroke-width="1"><path d="M40 350H880M40 270H880M40 190H880M40 110H880"/><path d="M200 40V430M360 40V430M520 40V430M680 40V430"/></g>
+ <g fill="#35546c" font-family="Arial" font-size="18"><text x="10" y="435">0</text><text x="16" y="354">0.2</text><text x="16" y="274">0.4</text><text x="16" y="194">0.6</text><text x="16" y="114">0.8</text><text x="16" y="52">1.0</text><text x="440" y="475">Distance from the light (d)</text><text transform="translate(-75 270) rotate(-90)">Relative intensity</text></g>
+ <polyline points="40,75 120,75 200,75 280,75 360,75 440,75 520,75 600,75 680,75 760,75 840,75 880,75" fill="none" stroke="#3887b4" stroke-width="5"/>
+ <polyline points="40,75 120,165 200,225 280,268 360,300 440,325 520,344 600,360 680,372 760,382 840,390 880,393" fill="none" stroke="#d0902b" stroke-width="5"/>
+ <polyline points="40,75 120,250 200,330 280,370 360,393 440,407 520,415 600,420 680,423 760,425 840,426 880,427" fill="none" stroke="#3c9a70" stroke-width="5"/>
+</g>
+<g font-family="Arial" font-size="21" fill="#173b56">
+ <rect x="970" y="150" width="24" height="7" fill="#3887b4"/><text x="1008" y="160">Constant term only</text>
+ <rect x="970" y="205" width="24" height="7" fill="#d0902b"/><text x="1008" y="215">Linear term</text>
+ <rect x="970" y="260" width="24" height="7" fill="#3c9a70"/><text x="1008" y="270">Quadratic contribution</text>
+ <text x="960" y="360" font-size="24" font-weight="700">A(d) = 1 /</text>
+ <text x="960" y="392" font-size="24" font-weight="700">(a + bd + cd²)</text>
+</g>
+<text x="50" y="610" font-family="Arial" font-size="18" fill="#49677d">Conceptual curves only. Actual values depend on the chosen non-negative attenuation coefficients.</text></svg>
