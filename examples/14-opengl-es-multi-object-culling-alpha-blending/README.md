@@ -517,6 +517,27 @@ The overlapping region becomes purple. This is the same visual principle as the 
 
 For a normalised colour buffer, values are ultimately clamped to its representable range.
 
+## 6.3 The lecture's GL_ONE example
+
+One screenshot illustrates this factor pair:
+
+~~~java
+GLES20.glBlendFunc(
+        GLES20.GL_ONE,
+        GLES20.GL_ONE_MINUS_SRC_ALPHA
+);
+~~~
+
+Its RGB equation is:
+
+\[
+C_{out}=C_s+(1-\alpha_s)C_d
+\]
+
+With source RGB (1,0,0), source alpha 0.5 and destination RGB (0,0,1), the result is (1,0,0.5).
+
+This is the common premultiplied-alpha blend form when the source RGB has already been multiplied by its alpha. If the texture stores ordinary straight-alpha RGB, use GL_SRC_ALPHA as the source factor instead. Otherwise, the source contribution is too strong. The numerical result shown above is the direct result of the lecture's selected factors.
+
 ## 6.4 Source-alpha and destination-alpha factors
 
 The factor GL_SRC_ALPHA is the alpha component of the source fragment:
