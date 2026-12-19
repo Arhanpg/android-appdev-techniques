@@ -47,6 +47,16 @@ public class LightingMathTest {
         );
     }
 
+    @Test(expected = IllegalArgumentException.class)
+    public void normalizeRejectsZeroLengthNormal() {
+        LightingMath.normalize3(new float[] {0f, 0f, 0f});
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void attenuationRejectsAllZeroCoefficients() {
+        LightingMath.attenuation(2f, 0f, 0f, 0f);
+    }
+
     @Test
     public void phongHighlightIsMaximumWhenReflectionAndViewAlign() {
         assertEquals(
