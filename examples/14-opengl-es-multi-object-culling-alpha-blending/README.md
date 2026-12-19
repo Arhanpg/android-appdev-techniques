@@ -417,7 +417,7 @@ gl_FragColor = vec4(litRgb, textureColor.a);
 
 The RGB channels receive the lighting contribution while the alpha channel continues to describe the image mask. In a real material, the diffuse and specular terms should be scaled and clamped according to the lighting model; do not accidentally replace the texture's transparency with an opaque alpha value.
 
-## 5.3 Alpha cutout is not the same as blending
+## 5.4 Alpha cutout is not the same as blending
 
 Alpha cutout produces a binary decision:
 
