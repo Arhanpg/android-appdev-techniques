@@ -1,6 +1,6 @@
 precision mediump float;
 
-#define MAX_POINT_LIGHTS 4
+#define MAX_POINT_LIGHTS 2
 
 varying vec3 vPositionEye;
 varying vec3 vNormalEye;
