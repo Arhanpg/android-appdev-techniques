@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Visual cues used to perceive depth</title>
+<desc id="desc">Six panels illustrate perspective, occlusion, detail, shading, shadow, and motion parallax. A final panel explains binocular disparity from two eye positions.</desc>
+<rect width="1200" height="760" rx="28" fill="#fbfcfe"/>
+<text x="55" y="65" font-family="Arial" font-size="38" font-weight="700" fill="#183c56">How a 2D image suggests 3D depth</text>
+<g font-family="Arial" fill="#294b62">
+<rect x="45" y="110" width="350" height="230" rx="18" fill="#eaf0f6" stroke="#70889c" stroke-width="3"/>
+<text x="70" y="150" font-size="25" font-weight="700">Perspective</text>
+<path d="M90 290L345 190M90 290L345 290" stroke="#8ba0b1" stroke-width="3"/>
+<rect x="125" y="218" width="75" height="75" fill="#6390b0"/>
+<rect x="265" y="245" width="34" height="34" fill="#6390b0"/>
+<text x="90" y="322" font-size="18">Farther objects look smaller</text>
+<rect x="425" y="110" width="350" height="230" rx="18" fill="#edf3ee" stroke="#7b9b83" stroke-width="3"/>
+<text x="450" y="150" font-size="25" font-weight="700">Occlusion</text>
+<rect x="495" y="205" width="175" height="95" rx="12" fill="#90b0cb"/>
+<rect x="570" y="180" width="145" height="120" rx="12" fill="#d18b5f"/>
+<text x="450" y="322" font-size="18">Near surfaces cover farther ones</text>
+<rect x="805" y="110" width="350" height="230" rx="18" fill="#f5eee7" stroke="#b48c69" stroke-width="3"/>
+<text x="830" y="150" font-size="25" font-weight="700">Detail</text>
+<rect x="860" y="180" width="115" height="115" fill="#c9d6df"/>
+<path d="M870 190L965 285M870 215L940 285M900 190L970 260M870 260L950 180" stroke="#587a91" stroke-width="4"/>
+<rect x="1020" y="220" width="70" height="70" fill="#c9d6df"/>
+<path d="M1030 230L1080 280" stroke="#587a91" stroke-width="4"/>
+<text x="830" y="322" font-size="18">Nearby surfaces reveal finer detail</text>
+<rect x="45" y="370" width="350" height="230" rx="18" fill="#f2edf6" stroke="#9483a5" stroke-width="3"/>
+<text x="70" y="410" font-size="25" font-weight="700">Shading</text>
+<circle cx="220" cy="500" r="70" fill="url(#sphereShade)"/>
+<defs><radialGradient id="sphereShade" cx="33%" cy="28%" r="75%"><stop offset="0" stop-color="#f7fafc"/><stop offset=".35" stop-color="#9db4c5"/><stop offset="1" stop-color="#26465f"/></radialGradient></defs>
+<path d="M90 470L130 445" stroke="#c2914e" stroke-width="8" stroke-linecap="round"/>
+<text x="70" y="580" font-size="18">Light and surface normals suggest form</text>
+<rect x="425" y="370" width="350" height="230" rx="18" fill="#f6f0e8" stroke="#b69a70" stroke-width="3"/>
+<text x="450" y="410" font-size="25" font-weight="700">Shadow</text>
+<path d="M500 525L650 460L720 525Z" fill="#b8c5cf"/>
+<circle cx="570" cy="490" r="38" fill="#7895ac"/>
+<ellipse cx="645" cy="545" rx="86" ry="20" fill="#667f91" opacity=".5"/>
+<path d="M475 450L530 485" stroke="#d29b4d" stroke-width="7" stroke-linecap="round"/>
+<text x="450" y="580" font-size="18">Cast shadows convey position and form</text>
+<rect x="805" y="370" width="350" height="230" rx="18" fill="#eaf2f3" stroke="#71979b" stroke-width="3"/>
+<text x="830" y="410" font-size="25" font-weight="700">Motion parallax</text>
+<path d="M850 510H1100" stroke="#7b96a5" stroke-width="3"/>
+<rect x="875" y="465" width="38" height="65" fill="#cf946b"/>
+<rect x="1020" y="485" width="23" height="45" fill="#6e9bb3"/>
+<path d="M865 445L940 445M930 435L942 445L930 455" stroke="#bd7e4f" stroke-width="4" fill="none"/>
+<path d="M1015 450L1065 450M1055 440L1067 450L1055 460" stroke="#5886a1" stroke-width="4" fill="none"/>
+<text x="830" y="580" font-size="18">Near objects move faster across view</text>
+<rect x="45" y="630" width="1110" height="90" rx="18" fill="#e7edf5" stroke="#667f99" stroke-width="3"/>
+<circle cx="250" cy="674" r="18" fill="#527fa5"/>
+<circle cx="350" cy="674" r="18" fill="#b77b4f"/>
+<path d="M250 674L600 655M350 674L600 655" stroke="#607f95" stroke-width="3"/>
+<circle cx="600" cy="655" r="15" fill="#d18b5f"/>
+<text x="660" y="665" font-size="24" font-weight="700">Binocular disparity</text>
+<text x="660" y="695" font-size="18">Left and right eyes receive slightly different views</text>
+</g>
+</svg>
