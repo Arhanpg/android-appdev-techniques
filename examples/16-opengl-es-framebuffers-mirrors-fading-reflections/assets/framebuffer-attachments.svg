@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Framebuffer colour and depth attachments</title>
+<desc id="desc">A framebuffer object references a colour texture attachment and a depth renderbuffer attachment.</desc>
+<rect width="1200" height="650" rx="26" fill="#fbfcfe"/>
+<text x="55" y="60" font-family="Arial" font-size="36" font-weight="700" fill="#183c56">An FBO connects renderable image storage</text>
+<rect x="430" y="105" width="340" height="100" rx="18" fill="#e8eef6" stroke="#577990" stroke-width="4"/>
+<text x="600" y="165" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="#23445b">Framebuffer object</text>
+<path d="M515 205V265H295V335M685 205V265H905V335" stroke="#55768e" stroke-width="5" fill="none"/>
+<path d="M282 320L295 340L308 320M892 320L905 340L918 320" stroke="#55768e" stroke-width="5" fill="none"/>
+<rect x="75" y="350" width="440" height="180" rx="20" fill="#e5f1e9" stroke="#6c9a79" stroke-width="4"/>
+<text x="295" y="395" text-anchor="middle" font-family="Arial" font-size="29" font-weight="700" fill="#285b37">GL_COLOR_ATTACHMENT0</text>
+<rect x="135" y="420" width="320" height="85" rx="12" fill="#ffffff" stroke="#6c9a79" stroke-width="3"/>
+<text x="295" y="455" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#285b37">RGBA texture</text>
+<text x="295" y="485" text-anchor="middle" font-family="Arial" font-size="18" fill="#416e4b">Sample later in a shader</text>
+<rect x="685" y="350" width="440" height="180" rx="20" fill="#f8ebdf" stroke="#bd8c63" stroke-width="4"/>
+<text x="905" y="395" text-anchor="middle" font-family="Arial" font-size="29" font-weight="700" fill="#7b4b28">GL_DEPTH_ATTACHMENT</text>
+<rect x="745" y="420" width="320" height="85" rx="12" fill="#ffffff" stroke="#bd8c63" stroke-width="3"/>
+<text x="905" y="455" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#7b4b28">Depth renderbuffer</text>
+<text x="905" y="485" text-anchor="middle" font-family="Arial" font-size="18" fill="#946b47">Depth test during capture</text>
+<text x="55" y="590" font-family="Arial" font-size="22" fill="#526e80">The FBO stores attachment references; the texture and renderbuffer own the pixel storage.</text>
+</svg>

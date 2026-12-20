@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Vertical texture coordinate flip for a mirror</title>
+<desc id="desc">Normal UV coordinates are swapped vertically to make the framebuffer image appear upside down as a reflection.</desc>
+<rect width="1200" height="650" rx="26" fill="#fbfcfe"/>
+<text x="55" y="60" font-family="Arial" font-size="36" font-weight="700" fill="#183c56">A mirror image can be made by flipping V</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="95" y="125" width="390" height="350" rx="20" fill="#eaf0f6" stroke="#617d93" stroke-width="3"/>
+<text x="290" y="165" font-size="27" font-weight="700" fill="#284b62">Normal UVs</text>
+<rect x="165" y="195" width="250" height="210" fill="#dce8f4" stroke="#7c91a4" stroke-width="2"/>
+<text x="180" y="222" text-anchor="start" font-size="20" fill="#31546d">(0,1)</text>
+<text x="400" y="222" text-anchor="end" font-size="20" fill="#31546d">(1,1)</text>
+<text x="180" y="390" text-anchor="start" font-size="20" fill="#31546d">(0,0)</text>
+<text x="400" y="390" text-anchor="end" font-size="20" fill="#31546d">(1,0)</text>
+<path d="M205 260H370M205 335H370" stroke="#4c8c61" stroke-width="4"/>
+<path d="M355 246L374 260L355 274M355 321L374 335L355 349" fill="none" stroke="#4c8c61" stroke-width="4"/>
+<text x="290" y="445" font-size="20" fill="#526e80">V = 0 at bottom</text>
+<rect x="715" y="125" width="390" height="350" rx="20" fill="#f7eee5" stroke="#b88965" stroke-width="3"/>
+<text x="910" y="165" font-size="27" font-weight="700" fill="#7a4b27">Flipped UVs</text>
+<rect x="785" y="195" width="250" height="210" fill="#f1e1d3" stroke="#b88965" stroke-width="2"/>
+<text x="800" y="222" text-anchor="start" font-size="20" fill="#845c3b">(0,0)</text>
+<text x="1020" y="222" text-anchor="end" font-size="20" fill="#845c3b">(1,0)</text>
+<text x="800" y="390" text-anchor="start" font-size="20" fill="#845c3b">(0,1)</text>
+<text x="1020" y="390" text-anchor="end" font-size="20" fill="#845c3b">(1,1)</text>
+<path d="M825 260H990M825 335H990" stroke="#bb7853" stroke-width="4"/>
+<path d="M975 246L994 260L975 274M975 321L994 335L975 349" fill="none" stroke="#bb7853" stroke-width="4"/>
+<text x="910" y="445" font-size="20" fill="#8f684c">V = 1 at bottom</text>
+<path d="M500 300H700" stroke="#59758d" stroke-width="5"/>
+<path d="M682 284L704 300L682 316" fill="none" stroke="#59758d" stroke-width="5"/>
+</g>
+<text x="55" y="560" font-family="Arial" font-size="22" fill="#526e80">Swap the top and bottom V values; keep the quad vertices and index order unchanged.</text>
+</svg>

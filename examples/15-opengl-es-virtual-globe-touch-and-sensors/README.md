@@ -891,5 +891,7 @@ Remember:
 
 ## Related modules
 
+- [16 — OpenGL ES Framebuffers, Mirrors and Fading Reflections](../16-opengl-es-framebuffers-mirrors-fading-reflections/README.md)
+
 - [12 — Texture Mapping, Multiple Objects, Transparency and Interactive Zoom](../12-opengl-es-texture-mapping-multi-object-transparency/README.md)
 - [14 — Multiple 3D Objects, Face Culling and Alpha Blending](../14-opengl-es-multi-object-culling-alpha-blending/README.md)
