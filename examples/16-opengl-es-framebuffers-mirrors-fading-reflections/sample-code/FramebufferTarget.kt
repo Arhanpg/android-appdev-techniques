@@ -225,6 +225,19 @@ class FramebufferTarget {
     /**
      * Delete resources on the GL thread, while the owning EGL context is current.
      */
+    /**
+     * Forget IDs after EGL has already destroyed the old context.
+     * Do not call GLES delete functions here: these names belong to the lost
+     * context and must not be used in the new one.
+     */
+    fun forgetLostContext() {
+        framebufferId = 0
+        depthRenderbufferId = 0
+        colorTextureId = 0
+        width = 0
+        height = 0
+    }
+
     fun release() {
         if (framebufferId != 0) {
             GLES20.glDeleteFramebuffers(
