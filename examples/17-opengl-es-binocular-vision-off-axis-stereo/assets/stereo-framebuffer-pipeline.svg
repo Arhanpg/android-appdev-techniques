@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Stereo rendering with two framebuffer objects</title>
+<desc id="desc">One 3D scene is rendered into left and right framebuffer objects using separate eye MVP matrices, then both textures are displayed side by side.</desc>
+<rect width="1200" height="720" rx="28" fill="#fbfcfe"/>
+<text x="55" y="65" font-family="Arial" font-size="38" font-weight="700" fill="#183c56">One scene, two eye passes, one side-by-side display</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="35" y="245" width="220" height="145" rx="18" fill="#e8eef5" stroke="#617e95" stroke-width="4"/>
+<text x="145" y="292" font-size="27" font-weight="700" fill="#294b62">3D scene</text>
+<text x="145" y="332" font-size="19" fill="#526d81">Same meshes</text>
+<text x="145" y="360" font-size="19" fill="#526d81">Same model matrix</text>
+<path d="M255 315H330V190H375M330 315V465H375" stroke="#6f8799" stroke-width="4" fill="none"/>
+<path d="M360 178L380 190L360 202M360 453L380 465L360 477" fill="none" stroke="#6f8799" stroke-width="4"/>
+<rect x="390" y="115" width="300" height="155" rx="18" fill="#e6f0f8" stroke="#5683a7" stroke-width="4"/>
+<text x="540" y="160" font-size="27" font-weight="700" fill="#315f83">Left-eye pass</text>
+<text x="540" y="200" font-size="19" fill="#456f8f">Pₗ × Vₗ × M</text>
+<text x="540" y="235" font-size="19" fill="#456f8f">Bind left FBO + viewport</text>
+<rect x="390" y="390" width="300" height="155" rx="18" fill="#f6ece4" stroke="#b57f54" stroke-width="4"/>
+<text x="540" y="435" font-size="27" font-weight="700" fill="#8c5735">Right-eye pass</text>
+<text x="540" y="475" font-size="19" fill="#9a6c49">Pᵣ × Vᵣ × M</text>
+<text x="540" y="510" font-size="19" fill="#9a6c49">Bind right FBO + viewport</text>
+<path d="M690 192H755M690 467H755" stroke="#6f8799" stroke-width="4"/>
+<path d="M740 180L760 192L740 204M740 455L760 467L740 479" fill="none" stroke="#6f8799" stroke-width="4"/>
+<rect x="770" y="115" width="190" height="155" rx="18" fill="#e6f0f8" stroke="#5683a7" stroke-width="4"/>
+<text x="865" y="160" font-size="25" font-weight="700" fill="#315f83">Left FBO</text>
+<text x="865" y="200" font-size="18" fill="#456f8f">Colour texture</text>
+<text x="865" y="232" font-size="18" fill="#456f8f">Depth buffer</text>
+<rect x="770" y="390" width="190" height="155" rx="18" fill="#f6ece4" stroke="#b57f54" stroke-width="4"/>
+<text x="865" y="435" font-size="25" font-weight="700" fill="#8c5735">Right FBO</text>
+<text x="865" y="475" font-size="18" fill="#9a6c49">Colour texture</text>
+<text x="865" y="507" font-size="18" fill="#9a6c49">Depth buffer</text>
+<path d="M960 192H1015V315H1040M960 467H1015V315" stroke="#6f8799" stroke-width="4" fill="none"/>
+<path d="M1025 303L1045 315L1025 327" fill="none" stroke="#6f8799" stroke-width="4"/>
+<rect x="1045" y="245" width="125" height="145" rx="15" fill="#e8edf5" stroke="#7b8da2" stroke-width="4"/>
+<text x="1107" y="286" font-size="22" font-weight="700" fill="#294b62">Screen</text>
+<rect x="1060" y="310" width="45" height="58" fill="#82a8c7"/>
+<rect x="1110" y="310" width="45" height="58" fill="#d4a17c"/>
+<text x="600" y="625" font-size="24" font-weight="700" fill="#294b62">Composite both textures after unbinding the FBOs</text>
+<text x="600" y="665" font-size="19" fill="#526d81">Left texture in left viewport · Right texture in right viewport</text>
+</g>
+</svg>
