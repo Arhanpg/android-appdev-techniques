@@ -60,8 +60,14 @@ class InteractiveGlobeView(context: Context) : GLSurfaceView(context) {
             }
 
             MotionEvent.ACTION_POINTER_DOWN -> {
-                // A second finger has arrived: stop the one-finger drag.
-                activePointerId = MotionEvent.INVALID_POINTER_ID
+                // Keep the active pointer ID, but do not apply drag while two
+                // pointers are present. Reset its baseline to avoid a jump
+                // when the gesture returns to one pointer.
+                val activeIndex = event.findPointerIndex(activePointerId)
+                if (activeIndex >= 0) {
+                    previousX = event.getX(activeIndex)
+                    previousY = event.getY(activeIndex)
+                }
                 return true
             }
 
@@ -99,10 +105,18 @@ class InteractiveGlobeView(context: Context) : GLSurfaceView(context) {
 
                     if (remainingIndex < event.pointerCount) {
                         activePointerId = event.getPointerId(remainingIndex)
-                        previousX = event.getX(remainingIndex)
-                        previousY = event.getY(remainingIndex)
                     } else {
                         activePointerId = MotionEvent.INVALID_POINTER_ID
+                    }
+                }
+
+                // Whether the departing pointer was active or not, establish
+                // a fresh baseline for the pointer that will continue dragging.
+                if (activePointerId != MotionEvent.INVALID_POINTER_ID) {
+                    val activeIndex = event.findPointerIndex(activePointerId)
+                    if (activeIndex >= 0 && activeIndex != event.actionIndex) {
+                        previousX = event.getX(activeIndex)
+                        previousY = event.getY(activeIndex)
                     }
                 }
                 return true
