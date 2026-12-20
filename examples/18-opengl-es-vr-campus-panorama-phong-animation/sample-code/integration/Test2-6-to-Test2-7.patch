@@ -303,6 +303,8 @@
  
              <!-- 3D Cube & Pyramid Blending Layout Included -->
              <include
+--- Test2(6)/Test2/app/src/main/res/menu/nav_menu.xml
++++ Test2(7)/Test2/app/src/main/res/menu/nav_menu.xml
 @@ -1,9 +1,13 @@
  <menu xmlns:android="http://schemas.android.com/apk/res/android">
      <group android:checkableBehavior="single">
