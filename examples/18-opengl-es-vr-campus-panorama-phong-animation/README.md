@@ -62,7 +62,7 @@ The original archive contained a 2048 × 1024 JPEG. The repository sample includ
 
 The gorilla is not a polygonal 3D model. It is a textured plane. The source PNG contains an alpha channel so the empty background can be discarded or blended away.
 
-The original 1024 × 1024 PNG is represented in the repository sample by a compact 256 × 256 WebP texture with alpha transparency retained. Replace it with the original PNG or a higher-resolution WebP when fine sprite detail is important.
+The original 1024 × 1024 PNG is represented in the repository sample by a compact 384 × 384 WebP texture with alpha transparency retained. Replace it with the original PNG or a higher-resolution WebP when fine sprite detail is important.
 
 ## 2.3 Wandering avatar
 
