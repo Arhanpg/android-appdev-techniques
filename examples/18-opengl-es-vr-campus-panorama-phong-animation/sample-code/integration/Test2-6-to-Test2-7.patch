@@ -1,0 +1,322 @@
+--- Test2(6)/Test2/app/src/main/java/com/example/test/MainActivity.kt
++++ Test2(7)/Test2/app/src/main/java/com/example/test/MainActivity.kt
+@@ -1,6 +1,10 @@
+ package com.example.test
+ 
+ import android.graphics.Color
++import android.hardware.Sensor
++import android.hardware.SensorEvent
++import android.hardware.SensorEventListener
++import android.hardware.SensorManager
+ import android.os.Bundle
+ import android.view.View
+ import android.widget.Button
+@@ -19,12 +23,26 @@
+ import com.google.android.material.navigation.NavigationView
+ import java.util.Locale
+ 
+-class MainActivity : AppCompatActivity() {
++class MainActivity : AppCompatActivity(), SensorEventListener {
+ 
+     private lateinit var drawerLayout: DrawerLayout
+     private lateinit var navigationView: NavigationView
+     private lateinit var topAppBar: MaterialToolbar
+ 
++    // Sensor Manager and Rotation Sensor per step 4a & 4b
++    private var mSensorManager: SensorManager? = null
++    private var mRotationSensor: Sensor? = null
++    private var hasSensorBaseline = false
++    private var hasPrevSensor = false
++    private var prevYaw = 0f
++    private var prevPitch = 0f
++    private var prevRoll = 0f
++    private var basePitch = 0f
++    private var baseYaw = 0f
++    private var baseRoll = 0f
++    private var sensorResumeTimeMs = 0L
++
++    private lateinit var layoutHomeVRCampus: View
+     private lateinit var layoutHomeBinocular: View
+     private lateinit var layoutHomeBlending: View
+     private lateinit var layoutHomePyramid: View
+@@ -43,7 +61,20 @@
+     private lateinit var layoutRobot3D: View
+     private lateinit var layoutOpenGL: View
+ 
+-    // Home Page Framebuffer Binocular Stereo View Views
++    // Home Page VR Golden Gorilla Campus Views
++    private lateinit var openGLVRCampusSurfaceView: OpenGLVRCampusSurfaceView
++    private lateinit var btnVrPlay: Button
++    private lateinit var btnVrPause: Button
++    private lateinit var btnResetVr: Button
++    private lateinit var cbEnableSensor: CheckBox
++    private lateinit var sbVrIod: SeekBar
++    private lateinit var sbVrYaw: SeekBar
++    private lateinit var sbVrPitch: SeekBar
++    private lateinit var tvVrIodLabel: TextView
++    private lateinit var tvVrYawLabel: TextView
++    private lateinit var tvVrPitchLabel: TextView
++
++    // Binocular 3D Stereo View (A & S) Views
+     private lateinit var openGLBinocularSurfaceView: OpenGLBinocularSurfaceView
+     private lateinit var btnBinocularPlay: Button
+     private lateinit var btnBinocularPause: Button
+@@ -283,6 +314,11 @@
+         navigationView = findViewById(R.id.navigationView)
+         topAppBar = findViewById(R.id.topAppBar)
+ 
++        // Initialize Sensor Manager per step 4b
++        mSensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
++        mRotationSensor = mSensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
++
++        layoutHomeVRCampus = findViewById(R.id.layoutHomeVRCampus)
+         layoutHomeBinocular = findViewById(R.id.layoutHomeBinocular)
+         layoutHomeBlending = findViewById(R.id.layoutHomeBlending)
+         layoutHomePyramid = findViewById(R.id.layoutHomePyramid)
+@@ -302,6 +338,7 @@
+         layoutOpenGL = findViewById(R.id.layoutOpenGL)
+ 
+         setupNavigationDrawer()
++        setupHomeVRCampusSection()
+         setupHomeBinocularSection()
+         setupHomeBlendingSection()
+         setupHomePyramidSection()
+@@ -320,8 +357,80 @@
+         setupRobot3DSection()
+         setupOpenGLSection()
+ 
+-        // Launch directly into Home Page Binocular 3D Stereo View
+-        showSection(layoutHomeBinocular, "Binocular 3D Stereo View (Home)")
++        // Launch directly into Home Page VR Golden Gorilla Campus
++        showSection(layoutHomeVRCampus, "VR Golden Gorilla Campus (Home)")
++    }
++
++    // Step 4c: Sensor Lifecycle Listeners
++    override fun onResume() {
++        super.onResume()
++        hasSensorBaseline = false
++        hasPrevSensor = false
++        sensorResumeTimeMs = android.os.SystemClock.elapsedRealtime()
++        openGLVRCampusSurfaceView.onResume()
++        mRotationSensor?.let { sensor ->
++            mSensorManager?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)
++        }
++    }
++
++    override fun onPause() {
++        super.onPause()
++        openGLVRCampusSurfaceView.onPause()
++        mSensorManager?.unregisterListener(this)
++    }
++
++    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
++
++    private fun normalizeAngleDelta(delta: Float): Float {
++        var d = delta % 360f
++        if (d > 180f) d -= 360f
++        if (d < -180f) d += 360f
++        return d
++    }
++
++    // Step 4d: Handle Screen Rotation Sensor Events
++    override fun onSensorChanged(event: SensorEvent?) {
++        if (event?.sensor?.type == Sensor.TYPE_ROTATION_VECTOR) {
++            if (layoutHomeVRCampus.visibility != View.VISIBLE || !cbEnableSensor.isChecked) return
++
++            val rotationMatrix = FloatArray(9)
++            SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
++
++            val orientationValues = FloatArray(3)
++            SensorManager.getOrientation(rotationMatrix, orientationValues)
++
++            val yaw = Math.toDegrees(orientationValues[0].toDouble()).toFloat()
++            val pitch = Math.toDegrees(orientationValues[1].toDouble()).toFloat()
++            val roll = Math.toDegrees(orientationValues[2].toDouble()).toFloat()
++
++            // Wait for sensor fusion to settle after resume before locking the forward-level baseline
++            if (!hasSensorBaseline) {
++                val now = android.os.SystemClock.elapsedRealtime()
++                val settled = hasPrevSensor &&
++                    (now - sensorResumeTimeMs >= 250L) &&
++                    kotlin.math.abs(normalizeAngleDelta(yaw - prevYaw)) < 0.8f &&
++                    kotlin.math.abs(normalizeAngleDelta(pitch - prevPitch)) < 0.8f &&
++                    kotlin.math.abs(normalizeAngleDelta(roll - prevRoll)) < 0.8f
++                prevYaw = yaw
++                prevPitch = pitch
++                prevRoll = roll
++                hasPrevSensor = true
++                if (!settled) return
++
++                baseYaw = yaw
++                basePitch = pitch
++                baseRoll = roll
++                hasSensorBaseline = true
++                openGLVRCampusSurfaceView.sensorRotates(0f, 0f, 0f)
++                return
++            }
++
++            openGLVRCampusSurfaceView.sensorRotates(
++                normalizeAngleDelta(pitch - basePitch),
++                normalizeAngleDelta(yaw - baseYaw),
++                normalizeAngleDelta(roll - baseRoll)
++            )
++        }
+     }
+ 
+     private fun setupNavigationDrawer() {
+@@ -339,7 +448,8 @@
+ 
+         navigationView.setNavigationItemSelectedListener { menuItem ->
+             when (menuItem.itemId) {
+-                R.id.nav_binocular_home -> showSection(layoutHomeBinocular, "Binocular 3D Stereo View (Home)")
++                R.id.nav_vr_campus_home -> showSection(layoutHomeVRCampus, "VR Golden Gorilla Campus (Home)")
++                R.id.nav_binocular_home -> showSection(layoutHomeBinocular, "Binocular 3D Stereo View (A & S)")
+                 R.id.nav_blending_home -> showSection(layoutHomeBlending, "3D Cube & Pyramid Blending")
+                 R.id.nav_pyramid_home -> showSection(layoutHomePyramid, "3D Textured Pyramid")
+                 R.id.nav_custom_logo_home -> showSection(layoutHomeCustomLogo, "Original 3D Logo")
+@@ -363,6 +473,7 @@
+     }
+ 
+     private fun showSection(targetLayout: View, title: String) {
++        layoutHomeVRCampus.visibility = View.GONE
+         layoutHomeBinocular.visibility = View.GONE
+         layoutHomeBlending.visibility = View.GONE
+         layoutHomePyramid.visibility = View.GONE
+@@ -385,7 +496,84 @@
+         topAppBar.title = title
+     }
+ 
+-    // --- HOME PAGE FRAMEBUFFER BINOCULAR STEREO VIEW SECTION SETUP ---
++    // --- HOME PAGE VR GOLDEN GORILLA CAMPUS SECTION SETUP ---
++    private fun setupHomeVRCampusSection() {
++        openGLVRCampusSurfaceView = layoutHomeVRCampus.findViewById(R.id.openGLVRCampusSurfaceView)
++        btnVrPlay = layoutHomeVRCampus.findViewById(R.id.btnVrPlay)
++        btnVrPause = layoutHomeVRCampus.findViewById(R.id.btnVrPause)
++        btnResetVr = layoutHomeVRCampus.findViewById(R.id.btnResetVr)
++        cbEnableSensor = layoutHomeVRCampus.findViewById(R.id.cbEnableSensor)
++
++        sbVrIod = layoutHomeVRCampus.findViewById(R.id.sbVrIod)
++        sbVrYaw = layoutHomeVRCampus.findViewById(R.id.sbVrYaw)
++        sbVrPitch = layoutHomeVRCampus.findViewById(R.id.sbVrPitch)
++
++        tvVrIodLabel = layoutHomeVRCampus.findViewById(R.id.tvVrIodLabel)
++        tvVrYawLabel = layoutHomeVRCampus.findViewById(R.id.tvVrYawLabel)
++        tvVrPitchLabel = layoutHomeVRCampus.findViewById(R.id.tvVrPitchLabel)
++
++        btnVrPlay.setOnClickListener {
++            cbEnableSensor.isChecked = true
++            openGLVRCampusSurfaceView.setSensorEnabled(true)
++            openGLVRCampusSurfaceView.setAnimationRunning(true)
++            Toast.makeText(this, "VR Sensor & Timer Animations Active", Toast.LENGTH_SHORT).show()
++        }
++
++        btnVrPause.setOnClickListener {
++            cbEnableSensor.isChecked = false
++            openGLVRCampusSurfaceView.setSensorEnabled(false)
++            openGLVRCampusSurfaceView.setAnimationRunning(false)
++            Toast.makeText(this, "VR Sensor & Timer Animations Paused", Toast.LENGTH_SHORT).show()
++        }
++
++        btnResetVr.setOnClickListener {
++            hasSensorBaseline = false
++            hasPrevSensor = false
++            sensorResumeTimeMs = android.os.SystemClock.elapsedRealtime()
++            openGLVRCampusSurfaceView.resetView()
++            sbVrIod.progress = 8
++            sbVrYaw.progress = 180
++            sbVrPitch.progress = 180
++            tvVrIodLabel.text = String.format(Locale.US, "Interocular Distance (IOD): %.2f", OpenGLVRCampusRenderer.DEFAULT_IOD)
++            tvVrYawLabel.text = "Yaw Angle (Y-axis 360°): 0°"
++            tvVrPitchLabel.text = "Pitch Angle (X-axis): 0°"
++            cbEnableSensor.isChecked = true
++            Toast.makeText(this, "Reset to Front Center VR View", Toast.LENGTH_SHORT).show()
++        }
++
++        cbEnableSensor.setOnCheckedChangeListener { _, isChecked ->
++            if (isChecked) {
++                hasSensorBaseline = false
++                hasPrevSensor = false
++                sensorResumeTimeMs = android.os.SystemClock.elapsedRealtime()
++            }
++            openGLVRCampusSurfaceView.setSensorEnabled(isChecked)
++            val modeStr = if (isChecked) "Rotation Vector Sensor ENABLED" else "Rotation Vector Sensor DISABLED (Touch Control)"
++            Toast.makeText(this, modeStr, Toast.LENGTH_SHORT).show()
++        }
++
++        sbVrIod.setOnSeekBarChangeListener(createSeekBarChangeListener { progress ->
++            val iodVal = (progress.coerceAtLeast(1)) / 100f
++            tvVrIodLabel.text = String.format(Locale.US, "Interocular Distance (IOD): %.2f", iodVal)
++            openGLVRCampusSurfaceView.renderer.iod = iodVal
++        })
++
++        sbVrYaw.setOnSeekBarChangeListener(createSeekBarChangeListener { progress ->
++            val angle = progress - 180f
++            tvVrYawLabel.text = "Yaw Angle (Y-axis 360°): ${angle.toInt()}°"
++            cbEnableSensor.isChecked = false
++            openGLVRCampusSurfaceView.renderer.rotY = angle
++        })
++
++        sbVrPitch.setOnSeekBarChangeListener(createSeekBarChangeListener { progress ->
++            val angle = progress - 180f
++            tvVrPitchLabel.text = "Pitch Angle (X-axis): ${angle.toInt()}°"
++            cbEnableSensor.isChecked = false
++            openGLVRCampusSurfaceView.renderer.rotX = angle
++        })
++    }
++
++    // --- BINOCULAR 3D STEREO VIEW (A & S) SECTION SETUP ---
+     private fun setupHomeBinocularSection() {
+         openGLBinocularSurfaceView = layoutHomeBinocular.findViewById(R.id.openGLBinocularSurfaceView)
+         btnBinocularPlay = layoutHomeBinocular.findViewById(R.id.btnBinocularPlay)
+--- Test2(6)/Test2/app/src/main/res/layout/activity_main.xml
++++ Test2(7)/Test2/app/src/main/res/layout/activity_main.xml
+@@ -18,7 +18,7 @@
+             android:layout_width="match_parent"
+             android:layout_height="?attr/actionBarSize"
+             android:background="#1E88E5"
+-            app:title="Binocular 3D Stereo View (Home)"
++            app:title="VR Golden Gorilla Campus (Home)"
+             app:titleTextColor="#FFFFFF"
+             app:navigationIcon="@android:drawable/ic_menu_sort_by_size" />
+ 
+@@ -27,13 +27,21 @@
+             android:layout_width="match_parent"
+             android:layout_height="match_parent">
+ 
+-            <!-- Default Launch Home Page: Binocular 3D Stereo View -->
++            <!-- Default Launch Home Page: VR Golden Gorilla Campus -->
++            <include
++                android:id="@+id/layoutHomeVRCampus"
++                layout="@layout/fragment_opengl_vr_campus"
++                android:layout_width="match_parent"
++                android:layout_height="match_parent"
++                android:visibility="visible" />
++
++            <!-- Binocular 3D Stereo View Layout Included -->
+             <include
+                 android:id="@+id/layoutHomeBinocular"
+                 layout="@layout/fragment_opengl_binocular"
+                 android:layout_width="match_parent"
+                 android:layout_height="match_parent"
+-                android:visibility="visible" />
++                android:visibility="gone" />
+ 
+             <!-- 3D Cube & Pyramid Blending Layout Included -->
+             <include
+@@ -1,9 +1,13 @@
+ <menu xmlns:android="http://schemas.android.com/apk/res/android">
+     <group android:checkableBehavior="single">
+         <item
++            android:id="@+id/nav_vr_campus_home"
++            android:icon="@android:drawable/ic_menu_gallery"
++            android:title="VR Golden Gorilla Campus (Home)"
++            android:checked="true" />
++        <item
+             android:id="@+id/nav_binocular_home"
+             android:icon="@android:drawable/ic_menu_gallery"
+-            android:title="Binocular 3D Stereo View (Home)"
+-            android:checked="true" />
++            android:title="Binocular 3D Stereo View (A &amp; S)" />
+         <item
+             android:id="@+id/nav_blending_home"
+             android:icon="@android:drawable/ic_menu_gallery"
