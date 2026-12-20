@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Off-axis stereo frustums</title>
+<desc id="desc">Parallel left and right eye cameras have horizontally shifted asymmetric frustums. A central convergence plane has zero parallax for a central point.</desc>
+<rect width="1200" height="760" rx="28" fill="#fbfcfe"/>
+<text x="55" y="65" font-family="Arial" font-size="38" font-weight="700" fill="#183c56">Off-axis stereo: parallel eyes, shifted frustums</text>
+<g font-family="Arial">
+<path d="M350 575L240 190L585 190Z" fill="#78a8d0" opacity=".18" stroke="#4e80ad" stroke-width="4"/>
+<path d="M850 575L615 190L960 190Z" fill="#d39a6d" opacity=".18" stroke="#b57b4f" stroke-width="4"/>
+<path d="M350 575L350 160M850 575L850 160" stroke="#4e80ad" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M350 575L850 575" stroke="#687f91" stroke-width="3"/>
+<circle cx="350" cy="575" r="22" fill="#4e80ad"/>
+<circle cx="850" cy="575" r="22" fill="#b57b4f"/>
+<text x="350" y="625" text-anchor="middle" font-size="24" font-weight="700" fill="#356b98">Left eye</text>
+<text x="850" y="625" text-anchor="middle" font-size="24" font-weight="700" fill="#98653f">Right eye</text>
+<path d="M240 190H585" stroke="#4e80ad" stroke-width="5"/>
+<path d="M615 190H960" stroke="#b57b4f" stroke-width="5"/>
+<text x="412" y="165" text-anchor="middle" font-size="22" fill="#356b98">Left frustum centre +s</text>
+<text x="785" y="165" text-anchor="middle" font-size="22" fill="#98653f">Right frustum centre −s</text>
+<path d="M600 145V650" stroke="#4c6478" stroke-width="3" stroke-dasharray="7 8"/>
+<rect x="500" y="350" width="200" height="6" fill="#d18b5f"/>
+<circle cx="600" cy="353" r="15" fill="#d18b5f"/>
+<text x="615" y="330" font-size="23" font-weight="700" fill="#8c5735">Zero-parallax plane</text>
+<text x="615" y="375" font-size="18" fill="#526d81">Central point projects to the centre for both eyes</text>
+<path d="M350 545L600 353L850 545" stroke="#7b8f9f" stroke-width="3" fill="none" stroke-dasharray="8 7"/>
+<text x="70" y="700" font-size="22" fill="#526d81">s = (IOD / 2) × nearZ / convergenceDistance</text>
+<text x="70" y="735" font-size="18" fill="#526d81">Camera directions stay parallel; projection frustums shift in opposite directions.</text>
+</g>
+</svg>
