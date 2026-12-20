@@ -926,3 +926,8 @@ Remember these distinctions:
 - A transparent object does not automatically sort its own triangles correctly.
 
 Once these pieces are separated, rendering multiple 3D objects and combining them with transparent images becomes a predictable sequence of geometry, state and framebuffer operations.
+
+
+## Next module
+
+- [15 — Interactive Virtual Globe: Touch, Pinch Zoom and Android Sensors](../15-opengl-es-virtual-globe-touch-and-sensors/README.md)
