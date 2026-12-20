@@ -1185,6 +1185,8 @@ The mental model is:
 
 ## Related modules
 
+- [17 — Binocular Vision and Off-axis Stereo Rendering](../17-opengl-es-binocular-vision-off-axis-stereo/README.md)
+
 - [12 — Texture Mapping, Multiple Objects, Transparency and Interactive Zoom](../12-opengl-es-texture-mapping-multi-object-transparency/README.md)
 - [14 — Multiple 3D Objects, Face Culling and Alpha Blending](../14-opengl-es-multi-object-culling-alpha-blending/README.md)
 - [15 — Interactive Virtual Globe: Touch, Pinch Zoom and Android Sensors](../15-opengl-es-virtual-globe-touch-and-sensors/README.md)
