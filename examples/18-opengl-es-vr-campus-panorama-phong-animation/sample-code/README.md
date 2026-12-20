@@ -7,6 +7,14 @@ This folder contains the source files introduced by the uploaded Test2(7).zip An
 ~~~text
 sample-code/
 ├── README.md
+├── build-config/
+│   ├── settings.gradle.kts
+│   ├── build.gradle.kts
+│   ├── gradle.properties
+│   ├── app/build.gradle.kts
+│   └── gradle/
+│       ├── libs.versions.toml
+│       └── wrapper/gradle-wrapper.properties
 ├── integration/
 │   └── MainActivityVRCampusIntegration.md
 └── app/src/
@@ -40,7 +48,7 @@ Uploaded project configuration:
 - Java source/target compatibility 11
 - Kotlin/JVM target 11
 
-Use the compatible plugin and dependency versions already present in your Android Studio project. This module is a focused set of additions and integration guidance, not a copy of the original complete multi-example Android project.
+The exact uploaded build configuration snapshot is included under build-config/. It records Android Gradle Plugin 9.2.1, Kotlin 2.0.21, Gradle 9.4.1, compileSdk 35, minSdk 24 and targetSdk 35, plus AppCompat, Core KTX, Material Components, JUnit and Espresso dependencies. The wrapper properties file is included, but wrapper scripts/JAR and the rest of the full multi-example app are not copied into this focused module. Treat the versions as the uploaded project's snapshot and check compatibility before upgrading an existing project.
 
 ## Add the resource images
 
