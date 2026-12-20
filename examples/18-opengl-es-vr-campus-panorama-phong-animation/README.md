@@ -1116,6 +1116,8 @@ rendered twice:
 
 ## Related modules
 
+- [19 — Virtual Art Gallery and Grand Art Museum Capstones](../19-android-virtual-art-gallery-grand-museum/README.md)
+
 - [15 — Interactive Virtual Globe: Touch, Pinch Zoom and Android Sensors](../15-opengl-es-virtual-globe-touch-and-sensors/README.md)
 - [16 — OpenGL ES Framebuffers, Mirrors and Fading Reflections](../16-opengl-es-framebuffers-mirrors-fading-reflections/README.md)
 - [17 — Binocular Vision and Off-axis Stereo Rendering](../17-opengl-es-binocular-vision-off-axis-stereo/README.md)
