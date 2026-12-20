@@ -920,7 +920,5 @@ Once this data flow is clear, a textured globe is no longer a mysterious graphic
 
 ## Next module
 
-- [15 — Interactive Virtual Globe: Touch, Pinch Zoom and Android Sensors](../15-opengl-es-virtual-globe-touch-and-sensors/README.md)
-
-
 - [13 — Textured 3D Pyramid: Angkor Wat](../13-opengl-es-textured-pyramid-angkor-wat/README.md)
+- [15 — Interactive Virtual Globe: Touch, Pinch Zoom and Android Sensors](../15-opengl-es-virtual-globe-touch-and-sensors/README.md)
