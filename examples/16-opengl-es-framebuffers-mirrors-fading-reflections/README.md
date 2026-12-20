@@ -493,10 +493,10 @@ A four-vertex quad is sufficient:
 
 ~~~java
 float[] displayVertices = {
-    -1f, -1f, 0f,
-     1f, -1f, 0f,
-     1f,  1f, 0f,
-    -1f,  1f, 0f
+    -1f, -1f, 1f,
+     1f, -1f, 1f,
+     1f,  1f, 1f,
+    -1f,  1f, 1f
 };
 
 short[] displayIndices = {
