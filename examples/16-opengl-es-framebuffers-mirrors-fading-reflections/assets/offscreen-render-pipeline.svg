@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Off-screen render-to-texture pipeline</title>
+<desc id="desc">Render the scene into an FBO, unbind it, then sample its color texture on a display quad on the screen.</desc>
+<rect width="1200" height="650" rx="26" fill="#fbfcfe"/>
+<text x="55" y="60" font-family="Arial" font-size="36" font-weight="700" fill="#183c56">Render once off-screen, then display the texture</text>
+<g font-family="Arial" text-anchor="middle">
+<rect x="40" y="180" width="230" height="155" rx="18" fill="#e7eef6" stroke="#587990" stroke-width="4"/>
+<text x="155" y="228" font-size="27" font-weight="700" fill="#25485f">3D scene</text>
+<text x="155" y="270" font-size="19" fill="#3e627a">Meshes + shaders</text>
+<text x="155" y="300" font-size="19" fill="#3e627a">Depth testing</text>
+<rect x="345" y="180" width="230" height="155" rx="18" fill="#f7eddf" stroke="#bd8b5e" stroke-width="4"/>
+<text x="460" y="228" font-size="27" font-weight="700" fill="#7a4b25">Bind FBO</text>
+<text x="460" y="270" font-size="19" fill="#8d6038">Set FBO viewport</text>
+<text x="460" y="300" font-size="19" fill="#8d6038">Clear + draw scene</text>
+<rect x="650" y="180" width="230" height="155" rx="18" fill="#e5f1e9" stroke="#6c9877" stroke-width="4"/>
+<text x="765" y="228" font-size="27" font-weight="700" fill="#285b37">Colour texture</text>
+<text x="765" y="270" font-size="19" fill="#416d4b">FBO attachment</text>
+<text x="765" y="300" font-size="19" fill="#416d4b">Unbind before sampling</text>
+<rect x="955" y="180" width="210" height="155" rx="18" fill="#ece9f6" stroke="#827bad" stroke-width="4"/>
+<text x="1060" y="228" font-size="27" font-weight="700" fill="#49436e">Display pass</text>
+<text x="1060" y="270" font-size="19" fill="#655e88">Quad + sampler</text>
+<text x="1060" y="300" font-size="19" fill="#655e88">Default framebuffer</text>
+<g stroke="#587990" stroke-width="5" fill="none"><path d="M270 257H338M575 257H643M880 257H948"/><path d="M323 245L341 257L323 269M628 245L646 257L628 269M933 245L951 257L933 269"/></g>
+</g>
+<path d="M765 335V435H1060V350" fill="none" stroke="#827bad" stroke-width="3" stroke-dasharray="9 8"/>
+<text x="905" y="465" text-anchor="middle" font-family="Arial" font-size="20" fill="#655e88">The captured image can also be used for mirrors, portals and post-processing.</text>
+<text x="55" y="590" font-family="Arial" font-size="22" fill="#526e80">Binding an FBO does not change glViewport. Set it explicitly for both render targets.</text>
+</svg>
