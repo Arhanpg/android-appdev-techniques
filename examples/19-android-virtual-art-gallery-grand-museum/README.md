@@ -1366,7 +1366,7 @@ These values describe the supplied archive's project configuration. They are not
 
 The uploaded Test2(8) archive includes a saved Gradle HTML report for testDebugUnitTest.
 
-<badge color="success">Saved archive report: 58 / 58 passed</badge>
+**Saved archive report: 58 / 58 passed**
 
 The report records:
 - 58 tests;
@@ -1460,7 +1460,7 @@ The following is a practical test plan for the supplied app.
 2. Inspect the 4×4 floor tiling.
 3. Inspect the 2×4 interior wall tiling.
 4. Inspect the single exterior wall tile.
-5. Inspect all seven paintings in their positions in the final museum and the five in the Capstone 3 gallery.
+5. Inspect the seven final-museum painting placements and the seven painting placements in the Course 3 textured gallery.
 6. Check the face normals by rotating the gallery through the light.
 7. Try overview, walk-in and stereo viewport modes.
 8. Enable/disable the rotation-vector sensor.
