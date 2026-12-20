@@ -54,7 +54,7 @@ The environment and foreground assets are Android drawable resources. The render
 
 The panorama is a 2:1 equirectangular image. It covers the full horizontal 360-degree direction and the vertical range from the top to the bottom of the environment.
 
-The original archive contained a 2048 × 1024 JPEG. The repository sample includes an optimised 1024 × 512 WebP copy, preserving the resource name world so the source continues to use R.drawable.world.
+The original archive contained a 2048 × 1024 JPEG. The repository sample includes a compact 512 × 256 WebP copy for a smaller teaching repository, preserving the resource name world so the source continues to use R.drawable.world. Replace it with the original image for higher-detail headset viewing.
 
 ## 2.2 Golden gorilla cutout
 
@@ -62,7 +62,7 @@ The original archive contained a 2048 × 1024 JPEG. The repository sample includ
 
 The gorilla is not a polygonal 3D model. It is a textured plane. The source PNG contains an alpha channel so the empty background can be discarded or blended away.
 
-The original 1024 × 1024 PNG is represented in the repository sample by an optimised 512 × 512 WebP texture.
+The original 1024 × 1024 PNG is represented in the repository sample by a compact 256 × 256 WebP texture with alpha transparency retained. Replace it with the original PNG or a higher-resolution WebP when fine sprite detail is important.
 
 ## 2.3 Wandering avatar
 
@@ -70,7 +70,7 @@ The original 1024 × 1024 PNG is represented in the repository sample by an opti
 
 The avatar is also a textured plane. Its local quad is centred at the origin, allowing the renderer to translate, rotate/flip and animate it using a model matrix.
 
-The repository includes an optimised 512 × 512 WebP copy. Its transparent pixels are preserved.
+The repository includes a compact 256 × 256 WebP copy. Its transparent pixels are preserved; use the original 512 × 512 PNG for higher-detail output.
 
 ---
 
