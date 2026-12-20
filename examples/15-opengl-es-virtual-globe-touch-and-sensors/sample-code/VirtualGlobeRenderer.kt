@@ -115,8 +115,8 @@ class VirtualGlobeRenderer(context: Context) : GLSurfaceView.Renderer {
             // This order/sign convention is deliberately explicit. Validate
             // each axis on a device; adjust signs if the globe feels inverted.
             Matrix.rotateM(model, 0, snapshot.sensor.azimuthDegrees, 0f, 0f, 1f)
-            Matrix.rotateM(model, 0, snapshot.sensor.pitchDegrees, 1f, 0f, 0f)
             Matrix.rotateM(model, 0, snapshot.sensor.rollDegrees, 0f, 1f, 0f)
+            Matrix.rotateM(model, 0, snapshot.sensor.pitchDegrees, 1f, 0f, 0f)
         } else {
             Matrix.rotateM(model, 0, snapshot.touchYaw, 0f, 1f, 0f)
             Matrix.rotateM(model, 0, snapshot.touchPitch, 1f, 0f, 0f)
