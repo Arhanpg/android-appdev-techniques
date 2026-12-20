@@ -1333,5 +1333,7 @@ P_RV_RM \rightarrow FBO_R
 
 ## Related modules
 
+- [18 — VR Golden Gorilla Campus: Panorama, Phong Sphere and Animated Avatar](../18-opengl-es-vr-campus-panorama-phong-animation/README.md)
+
 - [15 — Interactive Virtual Globe: Touch, Pinch Zoom and Android Sensors](../15-opengl-es-virtual-globe-touch-and-sensors/README.md)
 - [16 — OpenGL ES Framebuffers, Mirrors and Fading Reflections](../16-opengl-es-framebuffers-mirrors-fading-reflections/README.md)
