@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Exponential vertical reflection fade</title>
+<desc id="desc">The reflection dim factor increases from zero near the bottom to nearly one near the top using max of zero and one minus two e to the negative six y squared.</desc>
+<rect width="1200" height="650" rx="26" fill="#fbfcfe"/>
+<text x="55" y="60" font-family="Arial" font-size="36" font-weight="700" fill="#183c56">The reflection fades with vertical position</text>
+<g font-family="Arial">
+<rect x="80" y="130" width="360" height="410" rx="18" fill="#e9edf3" stroke="#5f788d" stroke-width="3"/>
+<rect x="130" y="190" width="260" height="120" rx="10" fill="#bdc9d6"/>
+<text x="260" y="260" font-size="30" font-weight="700" fill="#455d72" text-anchor="middle">Reflected object</text>
+<defs><linearGradient id="fade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f5d7a" stop-opacity="0"/><stop offset=".35" stop-color="#3f5d7a" stop-opacity=".15"/><stop offset=".65" stop-color="#3f5d7a" stop-opacity=".7"/><stop offset="1" stop-color="#3f5d7a" stop-opacity="1"/></linearGradient></defs>
+<rect x="130" y="330" width="260" height="170" fill="url(#fade)"/>
+<text x="260" y="520" font-size="18" fill="#526e80" text-anchor="middle">Bottom: nearly invisible</text>
+<text x="260" y="165" font-size="18" fill="#526e80" text-anchor="middle">Top: brighter</text>
+<text x="520" y="170" font-size="22" font-weight="700" fill="#23465d">Lecture formula</text>
+<text x="520" y="220" font-size="24" fill="#23465d">yPos = gl_FragCoord.y / uHeight + uFactor</text>
+<text x="520" y="270" font-size="24" fill="#23465d">dimFactor = max(0, 1 − 2 exp(−6 yPos²))</text>
+<text x="520" y="340" font-size="21" fill="#526e80">RGBout = RGBtexture × dimFactor</text>
+<text x="520" y="390" font-size="21" fill="#526e80">The alpha channel is preserved.</text>
+<text x="520" y="465" font-size="20" fill="#526e80">uFactor shifts the start of the fade</text>
+<text x="520" y="495" font-size="20" fill="#526e80">towards or away from the reflected object.</text>
+</g>
+<text x="55" y="600" font-family="Arial" font-size="22" fill="#526e80">Match uHeight to the viewport used by the display pass; gl_FragCoord uses window-space pixels.</text>
+</svg>
