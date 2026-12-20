@@ -53,7 +53,7 @@ Android resource names remain:
 
 The original archive contained world.jpg (2048 × 1024 RGB), gorilla.png (1024 × 1024 RGBA) and avatar.png (512 × 512 RGBA). This repository stores optimised WebP versions:
 - world.webp (1024 × 512);
-- gorilla.webp (512 × 512, transparency retained);
+- gorilla.webp (384 × 384, transparency retained);
 - avatar.webp (512 × 512, transparency retained).
 
 The extension changes, but the Android resource identifiers are unchanged.
