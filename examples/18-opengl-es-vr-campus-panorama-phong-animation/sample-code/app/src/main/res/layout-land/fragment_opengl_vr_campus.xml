@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000">
+
+    <TextView
+        android:id="@+id/tvVrCampusStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1565C0"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:singleLine="true"
+        android:ellipsize="end"
+        android:text="VR Imperial College Campus: Golden Gorilla (0,0,-0.8) • Red Phong Sphere (0,0,-10) • Wandering Avatar"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000000">
+
+        <com.example.test.OpenGLVRCampusSurfaceView
+            android:id="@+id/openGLVRCampusSurfaceView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1E1E1E"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnVrPlay"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="#4CAF50"
+                android:text="Play ↻"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnVrPause"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="#FF9800"
+                android:text="Pause"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnResetVr"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#757575"
+                android:text="Reset"
+                android:textSize="10sp"
+                android:textColor="#FFFFFF" />
+
+            <CheckBox
+                android:id="@+id/cbEnableSensor"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:checked="true"
+                android:text="Sensor"
+                android:textColor="#E0E0E0"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="8dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+                <TextView
+                    android:id="@+id/tvVrIodLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IOD: 0.08"
+                    android:textColor="#E0E0E0"
+                    android:textSize="9sp" />
+                <SeekBar
+                    android:id="@+id/sbVrIod"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:max="40"
+                    android:progress="8" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+                <TextView
+                    android:id="@+id/tvVrYawLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Yaw: 0°"
+                    android:textColor="#E0E0E0"
+                    android:textSize="9sp" />
+                <SeekBar
+                    android:id="@+id/sbVrYaw"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:max="360"
+                    android:progress="180" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvVrPitchLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pitch: 0°"
+                    android:textColor="#E0E0E0"
+                    android:textSize="9sp" />
+                <SeekBar
+                    android:id="@+id/sbVrPitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:max="360"
+                    android:progress="180" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
