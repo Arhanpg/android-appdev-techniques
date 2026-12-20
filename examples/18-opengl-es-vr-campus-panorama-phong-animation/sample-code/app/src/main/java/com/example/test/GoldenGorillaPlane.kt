@@ -1,0 +1,147 @@
+package com.example.test
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.opengl.GLES20
+import android.opengl.GLUtils
+import android.util.Log
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.FloatBuffer
+
+class GoldenGorillaPlane {
+
+    companion object {
+        private const val TAG = "GoldenGorillaPlane"
+
+        // Square 2D quad plane positioned at (0, 0, -0.8f) per assignment step 3
+        val quadVertices = floatArrayOf(
+            -0.36f, -0.36f, -0.8f,   0.0f, 1.0f,
+             0.36f, -0.36f, -0.8f,   1.0f, 1.0f,
+             0.36f,  0.36f, -0.8f,   1.0f, 0.0f,
+
+            -0.36f, -0.36f, -0.8f,   0.0f, 1.0f,
+             0.36f,  0.36f, -0.8f,   1.0f, 0.0f,
+            -0.36f,  0.36f, -0.8f,   0.0f, 0.0f
+        )
+    }
+
+    private val vertexShaderCode = """
+        uniform mat4 uMVPMatrix;
+        attribute vec4 aPosition;
+        attribute vec2 aTexCoord;
+        varying vec2 vTexCoord;
+
+        void main() {
+            gl_Position = uMVPMatrix * aPosition;
+            vTexCoord = aTexCoord;
+        }
+    """.trimIndent()
+
+    // Fragment shader alpha discard per assignment step 5c
+    private val fragmentShaderCode = """
+        precision mediump float;
+        varying vec2 vTexCoord;
+        uniform sampler2D uTexture;
+
+        void main() {
+            vec4 fragmentColor = texture2D(uTexture, vTexCoord);
+            if (fragmentColor.a < 0.1) {
+                discard;
+            }
+            gl_FragColor = fragmentColor;
+        }
+    """.trimIndent()
+
+    private var mProgram = 0
+    private var positionHandle = 0
+    private var texCoordHandle = 0
+    private var mvpMatrixHandle = 0
+    private var textureHandle = 0
+    private var mTextureID = 0
+
+    private val vertexBuffer: FloatBuffer = ByteBuffer.allocateDirect(quadVertices.size * 4).run {
+        order(ByteOrder.nativeOrder())
+        asFloatBuffer().apply { put(quadVertices); position(0) }
+    }
+
+    fun loadTexture(context: Context) {
+        if (mTextureID != 0) return
+
+        val options = BitmapFactory.Options().apply { inScaled = false }
+        val bitmap = BitmapFactory.decodeResource(context.resources, R.drawable.gorilla, options)
+        if (bitmap == null) {
+            Log.e(TAG, "Failed to decode R.drawable.gorilla")
+            return
+        }
+
+        val textureIds = IntArray(1)
+        GLES20.glGenTextures(1, textureIds, 0)
+        mTextureID = textureIds[0]
+
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, mTextureID)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+
+        GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bitmap, 0)
+        bitmap.recycle()
+    }
+
+    private fun initProgram() {
+        if (mProgram == 0) {
+            val vertexShader = loadShader(GLES20.GL_VERTEX_SHADER, vertexShaderCode)
+            val fragmentShader = loadShader(GLES20.GL_FRAGMENT_SHADER, fragmentShaderCode)
+
+            mProgram = GLES20.glCreateProgram().also {
+                GLES20.glAttachShader(it, vertexShader)
+                GLES20.glAttachShader(it, fragmentShader)
+                GLES20.glLinkProgram(it)
+            }
+            positionHandle = GLES20.glGetAttribLocation(mProgram, "aPosition")
+            texCoordHandle = GLES20.glGetAttribLocation(mProgram, "aTexCoord")
+            mvpMatrixHandle = GLES20.glGetUniformLocation(mProgram, "uMVPMatrix")
+            textureHandle = GLES20.glGetUniformLocation(mProgram, "uTexture")
+        }
+    }
+
+    fun draw(mvpMatrix: FloatArray) {
+        initProgram()
+        if (mTextureID == 0) return
+
+        GLES20.glUseProgram(mProgram)
+        GLES20.glEnable(GLES20.GL_BLEND)
+        GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA)
+
+        vertexBuffer.position(0)
+        GLES20.glEnableVertexAttribArray(positionHandle)
+        GLES20.glVertexAttribPointer(positionHandle, 3, GLES20.GL_FLOAT, false, 20, vertexBuffer)
+
+        vertexBuffer.position(3)
+        GLES20.glEnableVertexAttribArray(texCoordHandle)
+        GLES20.glVertexAttribPointer(texCoordHandle, 2, GLES20.GL_FLOAT, false, 20, vertexBuffer)
+
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, mTextureID)
+        GLES20.glUniform1i(textureHandle, 0)
+        GLES20.glUniformMatrix4fv(mvpMatrixHandle, 1, false, mvpMatrix, 0)
+        GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, 6)
+
+        GLES20.glDisableVertexAttribArray(positionHandle)
+        GLES20.glDisableVertexAttribArray(texCoordHandle)
+        GLES20.glDisable(GLES20.GL_BLEND)
+    }
+
+    private fun loadShader(type: Int, shaderCode: String): Int {
+        return GLES20.glCreateShader(type).also { shader ->
+            GLES20.glShaderSource(shader, shaderCode)
+            GLES20.glCompileShader(shader)
+            val status = IntArray(1)
+            GLES20.glGetShaderiv(shader, GLES20.GL_COMPILE_STATUS, status, 0)
+            if (status[0] == 0) {
+                Log.e(TAG, "Shader compile error: " + GLES20.glGetShaderInfoLog(shader))
+            }
+        }
+    }
+}
