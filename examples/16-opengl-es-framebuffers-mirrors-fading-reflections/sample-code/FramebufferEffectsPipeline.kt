@@ -36,7 +36,9 @@ class FramebufferEffectsPipeline {
      * tied to the current EGL context and must be recreated after context loss.
      */
     fun initializeGlResources() {
-        displayQuad?.release()
+        // onSurfaceCreated() can run after EGL context loss. The old GPU
+        // names are already invalid, so forget them without glDelete calls.
+        target.forgetLostContext()
         displayQuad = FramebufferTextureQuad()
     }
 
@@ -129,8 +131,6 @@ class FramebufferEffectsPipeline {
         val quad = displayQuad
             ?: error("Call initializeGlResources() on the GL thread first.")
 
-        val blendingWasEnabled = GLES20.glIsEnabled(GLES20.GL_BLEND)
-
         if (enableBlending) {
             GLES20.glEnable(GLES20.GL_BLEND)
             GLES20.glBlendFunc(
@@ -156,9 +156,7 @@ class FramebufferEffectsPipeline {
         } finally {
             if (enableBlending) {
                 GLES20.glDepthMask(true)
-                if (!blendingWasEnabled) {
-                    GLES20.glDisable(GLES20.GL_BLEND)
-                }
+                GLES20.glDisable(GLES20.GL_BLEND)
             }
         }
     }
