@@ -107,7 +107,7 @@ All GLES resource creation and drawing must happen while the correct EGL context
 
 ## Important source-review findings
 
-The source is preserved as submitted. The Module 18 guide discusses the important limitations found during inspection:
+The Kotlin source is based on the submitted implementation, with focused excerpts and teaching comments. The MainActivity integration is supplied separately as a unified patch. The Module 18 guide discusses the important limitations found during inspection:
 - the current eye cameras target the same screen-centre point, so the renderer combines a toe-in component with shifted off-axis frustums;
 - the Phong view vector assumes the viewer is at the world origin;
 - incomplete FBO status is logged instead of aborting the pass;
