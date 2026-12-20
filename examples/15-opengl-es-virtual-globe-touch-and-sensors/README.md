@@ -9,6 +9,8 @@ The lesson follows the supplied Coursera lecture and the uploaded Advanced-Andro
 
 > **Visual guides:** [Application/input architecture](assets/virtual-globe-architecture.svg) · [Sensor coordinate frames](assets/sensor-coordinate-frames.svg) · [Rotation-vector pipeline](assets/rotation-vector-pipeline.svg) · [Touch drag and pinch](assets/touch-pan-pinch.svg)
 
+> **Runnable integration examples:** [Sample README](sample-code/README.md) · [Activity integration](sample-code/GlobeActivity.kt) · [Renderer](sample-code/VirtualGlobeRenderer.kt) · [Texture extraction script](prepare_world_texture.py)
+
 > **Sample source:** [Kotlin sample folder](sample-code/) · [Textured Phong sphere](sample-code/TexturedLitSphere.kt) · [Renderer](sample-code/VirtualGlobeRenderer.kt) · [Touch surface](sample-code/InteractiveGlobeView.kt) · [Rotation-vector controller](sample-code/RotationVectorSensorController.kt) · [World texture preparation](prepare_world_texture.py)
 
 ---
@@ -775,6 +777,7 @@ The repository includes prepare_world_texture.py to extract and verify the exact
 ~~~text
 sample-code/
 ├── README.md
+├── GlobeActivity.kt
 ├── GlobeOrientation.kt
 ├── RotationVectorSensorController.kt
 ├── InteractiveGlobeView.kt
