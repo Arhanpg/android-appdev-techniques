@@ -1056,6 +1056,14 @@ MainActivity:
 - lets the user adjust Y rotation;
 - lets the user adjust rotation speed.
 
+## 17.3 Camera aiming caveat in the Kotlin sample
+
+The Kotlin OpenGLBinocularRenderer also calls setLookAtM with the left and right eye positions at negative/positive IOD/2 while targeting the same centre point at (0, 0, screenZ). Like the legacy Java sample, this aims the cameras slightly inward. The asymmetric frustum is applied at the same time.
+
+For the parallel off-axis implementation in this module, set each camera's look-at target X coordinate equal to its own eye X coordinate. The view direction is then parallel for both eyes, and the asymmetric frustums provide the convergence shift.
+
+The uploaded Kotlin renderer does not apply the additional model translation present in the Java StereoView class. This is another reason to inspect the two source projects separately rather than treating them as identical implementations.
+
 ## 17.2 Improvements needed before treating this as a robust renderer
 
 The Kotlin sample is a valuable implementation starting point, but the source review found several items to improve:
@@ -1073,7 +1081,7 @@ The Kotlin sample is a valuable implementation starting point, but the source re
 | Eye state consistency | Parameters can be changed from UI/timer threads | Snapshot IOD and all rotations once at the beginning of each frame |
 | Tests | Tests one frustum-shift value and mesh sizes | Also test zero-parallax, opposite disparity signs, frustum symmetry and invalid parameters |
 
-## 17.3 Texture wrapping on ES 2.0
+## 17.4 Texture wrapping on ES 2.0
 
 Framebuffer textures may have dimensions that are not powers of two. For a non-power-of-two 2D texture in the OpenGL ES 2.0 baseline, the safe configuration is:
 
@@ -1093,7 +1101,7 @@ GLES20.glTexParameteri(
 
 The Kotlin sample sets GL_LINEAR filters but does not set these wrap modes. Add them when hardening the FBO setup.
 
-## 17.4 Shader compile/link diagnostics
+## 17.5 Shader compile/link diagnostics
 
 A successful glCreateShader or glCreateProgram does not prove that the GLSL source is valid.
 
@@ -1101,7 +1109,7 @@ After compiling a shader, inspect GL_COMPILE_STATUS and glGetShaderInfoLog. Afte
 
 Do not continue using a failed shader program. Report the full log so a shader error can be diagnosed.
 
-## 17.5 FBO completeness
+## 17.6 FBO completeness
 
 After attaching the texture and renderbuffer, call:
 
@@ -1120,7 +1128,7 @@ if (status != GLES20.GL_FRAMEBUFFER_COMPLETE) {
 
 Validate the left and right targets independently.
 
-## 17.6 Surface width and viewport bounds
+## 17.7 Surface width and viewport bounds
 
 Integer division drops the remainder for an odd screen width. Use:
 
@@ -1138,7 +1146,7 @@ GLES20.glViewport(leftWidth, 0, rightWidth, screenHeight);
 
 The framebuffer dimensions and display viewports should agree.
 
-## 17.7 Render-thread ownership
+## 17.8 Render-thread ownership
 
 All GLES object creation, use and deletion must occur on the thread where the EGL context is current. UI controls should update parameters or queue GL work; they should not call framebuffer or shader APIs directly.
 
