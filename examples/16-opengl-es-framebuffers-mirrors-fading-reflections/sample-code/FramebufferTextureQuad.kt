@@ -20,10 +20,10 @@ class FramebufferTextureQuad {
 
     private val positions = floatBuffer(
         floatArrayOf(
-            -1f, -1f, 0f,
-             1f, -1f, 0f,
-             1f,  1f, 0f,
-            -1f,  1f, 0f
+            -1f, -1f, 1f,
+             1f, -1f, 1f,
+             1f,  1f, 1f,
+            -1f,  1f, 1f
         )
     )
 
