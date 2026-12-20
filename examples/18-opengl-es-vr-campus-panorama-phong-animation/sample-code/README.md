@@ -78,7 +78,7 @@ Add both resource files:
 
 They intentionally use matching view IDs so Activity view binding remains the same in portrait and landscape.
 
-The integration note explains the additional container, navigation item, sensor listener, baseline, lifecycle and SeekBar wiring.
+The integration note explains the additional container, navigation item, sensor listener, baseline, lifecycle and SeekBar wiring. The exact unified patch from Test2(6) to Test2(7) is available at [Test2-6-to-Test2-7.patch](integration/Test2-6-to-Test2-7.patch); it captures the MainActivity, root layout and navigation-menu changes.
 
 ## Unit tests
 
