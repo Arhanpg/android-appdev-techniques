@@ -53,7 +53,16 @@ Test2/app/src/test/java/com/example/test/
 └── QuaternionMathTest.kt
 ~~~
 
-The VR Campus files and resources from Module 18 remain in the same application and are still reachable through the side drawer.
+The VR Campus files and resources from Module 18 remain in the same application and are still reachable through the side drawer. The supplied Test2(8) archive is the full Android Studio project; this module only republishes selected reusable source files and detailed integration notes, rather than duplicating every earlier course screen.
+
+## Focused source files included with this module
+
+The following two Kotlin files are included in this repository module under `sample-code/app/src/main/java/com/example/test/`:
+
+- `Quaternion.kt` — unit-axis angle construction, Hamilton product and efficient vector rotation.
+- `BezierVase3D.kt` — five cubic Bezier profile segments, 21 vertical rings, sine-wave radial modulation, RGBA gradient buffer and indexed triangle surface.
+
+They are selected source snapshots from the supplied application, not a replacement for the full `Test2/app/src/main/java/com/example/test/` source tree. The integration guide describes how the existing MainActivity, root layout and navigation menu are organized in Test2(8).
 
 ## Gradle configuration snapshot
 
