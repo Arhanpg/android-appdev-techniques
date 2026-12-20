@@ -56,21 +56,34 @@ The left and right target widths are calculated independently. If the full surfa
 The helper uses the aspect ratio of one eye target:
 
 ~~~kotlin
-val eyeWidth = width / 2
+val leftWidth = stereoTargets.eyeWidth(StereoEye.LEFT)
+val rightWidth = stereoTargets.eyeWidth(StereoEye.RIGHT)
 val eyeHeight = height
 
-val stereo = OffAxisStereoProjection.calculate(
-    eyeViewportWidth = eyeWidth,
+// Usually leftWidth == rightWidth. If the full surface width is odd,
+// calculate each eye using its own actual viewport width.
+val leftProjectionData = OffAxisStereoProjection.calculate(
+    eyeViewportWidth = leftWidth,
     eyeViewportHeight = eyeHeight,
     iod = iod,
     nearZ = 1.0f,
     farZ = 100.0f,
     convergenceDistance = 5.0f,
     verticalFovDegrees = 90.0f
-)
+).left
+
+val rightProjectionData = OffAxisStereoProjection.calculate(
+    eyeViewportWidth = rightWidth,
+    eyeViewportHeight = eyeHeight,
+    iod = iod,
+    nearZ = 1.0f,
+    farZ = 100.0f,
+    convergenceDistance = 5.0f,
+    verticalFovDegrees = 90.0f
+).right
 ~~~
 
-The resulting projection bounds can be passed directly to Android's Matrix.frustumM.
+The resulting projection bounds can be passed directly to Android's Matrix.frustumM. Use the left result from the left-width calculation and the right result from the right-width calculation when the viewport widths differ.
 
 ~~~kotlin
 val leftProjection = FloatArray(16)
