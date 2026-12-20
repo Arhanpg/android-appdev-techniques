@@ -958,7 +958,7 @@ The MainActivity integration notes show the fields, view binding, listener setup
 
 # 12. Detailed source-code audit
 
-The sample source is preserved from the uploaded Test2(7).zip. This section separates what the project actually does from suggested production hardening.
+The Kotlin sample files reproduce the relevant scene and rendering implementation from the uploaded Test2(7).zip, with focused teaching comments and integration notes. The Activity and shared app resources are represented by a separate exact integration patch. This section separates what the project actually does from suggested production hardening.
 
 ## 12.1 What is implemented
 
